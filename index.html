@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>रुद्रराज Kids</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1fb6ee">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rudraraj Kids">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#e6f6ff;--card:#fff;--ink:#3b1d6e;--soft:#6b5a94;--o:#ff9f1c;--b:#1fb6ee;--g:#2fcf74;--line:#c9b8f0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1442;--card:#2a2262;--ink:#fff4d6;--soft:#bdb2e8;--line:#4a3f99;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1442;--card:#2a2262;--ink:#fff4d6;--soft:#bdb2e8;--line:#4a3f99;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;text-align:center;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:12px 14px 32px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill,.back{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:2px 14px;font:800 19px "Baloo 2",sans-serif;color:var(--ink);cursor:pointer}
+.mas{display:flex;align-items:center;gap:8px;margin:10px 0}
+.owl{font-size:56px;background:none;border:0;cursor:pointer;line-height:1;padding:0}
+.bub{flex:1;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:8px 12px;font-size:18px;font-weight:700;text-align:left;min-height:56px;display:flex;align-items:center}
+h1{font-size:34px;margin:4px 0;font-weight:800;line-height:1.1}
+.big{display:block;width:100%;border:0;border-radius:24px;padding:12px;margin:0 0 12px;color:#fff;font:800 26px "Baloo 2",sans-serif;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.22);text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:0;border-radius:22px;padding:12px 6px;color:#fff;font:800 20px "Baloo 2",sans-serif;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.22);text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile span{display:block;font-size:42px;text-shadow:none}
+.big:active,.opt:active,.key:active,.tile:active{transform:translateY(4px)}
+.o{background:var(--o)}.b{background:var(--b)}.g{background:var(--g)}
+.stage{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:14px 8px;margin:6px 0 14px}
+.letter{font-size:100px;font-weight:800;line-height:1;color:var(--o)}
+.pic{font-size:90px;line-height:1.1;cursor:pointer;display:inline-block}
+.word{font-size:32px;font-weight:800}
+.q{font-size:54px;font-weight:800;margin:4px 0;line-height:1.2;word-break:break-word}
+.qm{color:var(--o)}
+.dot{width:110px;height:110px;border-radius:50%;margin:6px auto;border:4px solid var(--line)}
+.slot{display:inline-block;min-width:44px;border-bottom:5px solid var(--o);margin:0 4px;font-size:44px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.key{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:4px 0;font:800 22px "Baloo 2",sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.key.on{background:var(--o);color:#fff;border-color:var(--o)}
+.opts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.opt{flex:1 1 90px;border:0;border-radius:20px;padding:14px 4px;font:800 32px "Baloo 2",sans-serif;color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.opt.w{font-size:22px}.opt.e{font-size:50px;background:var(--card);border:3px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.opt.n{background:var(--card);color:var(--ink);border:3px solid var(--line);font-size:24px;box-shadow:0 5px 0 var(--line)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{aspect-ratio:1;font-size:36px;background:var(--b);border:0;border-radius:16px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.msg{min-height:38px;font-size:24px;font-weight:800;margin:10px 0 0}
+.nav{display:flex;gap:10px}.nav .big{margin:12px 0 0}
+.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.pop,.shake{animation:none}}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.ng{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.die{display:inline-grid;grid-template-columns:repeat(3,1fr);width:84px;height:84px;padding:10px;gap:4px;margin:6px;background:#fff;border:4px solid var(--line);border-radius:18px}.die i{border-radius:50%}.die i.p{background:#3b1d6e}
+.bal{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:10px 0}
+.bl{width:84px;height:100px;border:0;border-radius:50% 50% 48% 48%;color:#fff;font:800 32px "Baloo 2",sans-serif;cursor:pointer;animation:bob 1.6s ease-in-out infinite;box-shadow:inset -8px -8px 0 rgba(0,0,0,.15)}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.bl.shake{animation:shake .35s}
+.arena{position:relative;height:280px;background:var(--card);border:3px dashed var(--line);border-radius:24px;overflow:hidden}
+.mv{position:absolute;font-size:46px;background:none;border:0;cursor:pointer;transition:left .25s,top .25s}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.brand{margin:6px 0 10px;font-size:46px;line-height:1.1;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:10px}
+.brand span{background:linear-gradient(90deg,#7c5cff,#ff7ab6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand em{font-style:normal;font-size:28px;background:var(--o);color:#fff;border-radius:999px;padding:0 14px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.lk{opacity:.45}
+.logo{width:150px;height:150px;border-radius:30px;margin:2px auto 0;display:block}
+.owner{margin:22px 0 4px;font-size:14px;font-weight:700;color:var(--soft)}
+.tile small{display:block;font-size:14px;font-weight:600;text-shadow:none}
+.lvl{font-weight:800;font-size:18px;margin:0 0 6px}.lvl em{display:block;height:10px;border-radius:99px;background:var(--line);margin-top:3px;overflow:hidden}.lvl em i{display:block;height:100%;background:var(--g)}
+.trow{display:flex;justify-content:space-between;padding:4px 22px;font-size:26px;font-weight:700;border-bottom:2px dashed var(--line)}.trow b{color:var(--o)}
+.pad{height:120px;border:0;border-radius:24px;opacity:.55;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.22)}.pad.on{opacity:1;transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.bl{animation:none}}
+.ng .key{font-size:13px;padding:5px 0;border-width:2px;border-radius:9px;box-shadow:0 2px 0 var(--line)}
+.vh{display:none;background:var(--card);border:3px solid var(--o);border-radius:16px;padding:8px 12px;margin:0 0 10px;font-weight:700;font-size:16px}
+.car{display:flex;align-items:center;gap:8px;margin:8px 0}.ar{flex:none;width:52px;height:52px;border-radius:50%;background:var(--card);border:3px solid var(--line);font-size:22px;color:var(--ink);cursor:pointer}
+.gc{flex:1;border-radius:28px;padding:14px 10px;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.22)}.ge{font-size:76px;line-height:1.1}.gn{font:800 30px "Baloo 2",sans-serif}.gl{font-weight:700;margin-bottom:6px}
+.gc .big{margin:6px auto 0;max-width:260px;background:#fff;color:var(--ink);text-shadow:none}.gd{font-weight:700;color:var(--soft);font-size:14px}.who{margin-top:10px;font-weight:800;font-size:18px}
+.hud{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin:4px 0}.tb{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0}.tb i{display:block;height:100%;width:100%;background:var(--o)}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:8px auto}.hole{font-size:38px!important;height:76px;padding:0!important}
+.wg{display:grid;gap:3px;max-width:380px;margin:6px auto}.wg .key{font-size:19px;padding:6px 0}.wg .key.sel{background:#ffd21f;color:#3b1d6e}.wg .key.fd{background:var(--g);color:#fff;border-color:var(--g)}
+.wl{margin:8px 0;font-weight:800}.wd{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:0 8px;margin:2px}.wd.f{text-decoration:line-through;opacity:.45}
+.dp{display:flex;gap:8px;margin-top:8px}.dp .key{flex:1;font-size:26px}
+.inp{width:92%;margin:6px 0;padding:10px;border:3px solid var(--line);border-radius:16px;font:700 22px "Baloo 2",sans-serif;text-align:center;background:var(--card);color:var(--ink)}
+#rot{display:none;position:fixed;inset:0;z-index:99;background:var(--bg);align-items:center;justify-content:center;text-align:center;font-size:26px;font-weight:800;padding:20px}
+@media (orientation:portrait) and (max-width:700px){#rot.on{display:flex}}
+@media (orientation:landscape) and (max-height:600px){.wrap{max-width:900px;padding:4px 12px 8px}.mas{margin:2px 0}.owl{font-size:34px}.bub{min-height:38px;font-size:15px;padding:2px 10px}.owner{display:none}.logo{width:64px;height:64px}.brand{font-size:30px;margin:2px}
+.stage{padding:8px;margin:4px 0}.letter{font-size:56px}.pic{font-size:56px}.ge{font-size:52px}.gn{font-size:24px}.big{padding:6px;font-size:22px;margin-bottom:8px}.opt{padding:8px 4px}
+#v{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;align-items:center}#v>*{grid-column:1/-1}#v>.stage:has(+.opts){grid-column:1}#v>.stage+.opts{grid-column:2}canvas{max-height:52vh!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="back" id="bk" onclick="home()" style="visibility:hidden">← Back</button><span class="pill" id="st">⭐ 0</span><button class="pill" id="mu" onclick="mute()" aria-label="Sound on or off">🔊</button></div>
+  <div class="mas"><button class="owl" onclick="say(last)" aria-label="Hear Chicku again">🐥</button><div class="bub" id="bub">Hi! I am Chicku. Tap me to hear me!</div></div>
+  <div class="vh" id="vh">🔇 No voice? Open this page in the Chrome browser, turn up the media volume, and make sure Text-to-speech is on.</div>
+  <div id="v"></div>
+  <div class="owner">Owner: Krushna Kamble</div>
+</div>
+<div id="rot"><div>📱↻<br>Turn your phone sideways!<br><button class="big g" style="margin-top:14px" onclick="document.getElementById('rot').style.display='none'">OK</button></div></div>
+<script>
+var LOGO="data:image/png;base64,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";
+var W=[["A","Apple","🍎"],["B","Ball","⚽"],["C","Cat","🐱"],["D","Dog","🐶"],["E","Elephant","🐘"],["F","Fish","🐟"],["G","Grapes","🍇"],["H","Hat","🎩"],["I","Ice cream","🍦"],["J","Juice","🧃"],["K","Kite","🪁"],["L","Lion","🦁"],["M","Mango","🥭"],["N","Nose","👃"],["O","Orange","🍊"],["P","Parrot","🦜"],["Q","Queen","👑"],["R","Rabbit","🐰"],["S","Sun","☀️"],["T","Tiger","🐯"],["U","Umbrella","☂️"],["V","Van","🚐"],["W","Watch","⌚"],["X","Xylophone","🎼"],["Y","Yo-yo","🪀"],["Z","Zebra","🦓"]];
+var run=0,COL=["o","b","g"],stars=0,muted=false,AC,Q={},cg="",last="Hi! I am Chicku. Pick a game!",VO=null,G={};
+try{stars=parseInt(localStorage.getItem("ch_stars"))||0}catch(e){}
+function pickV(){try{VO=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)})[0]||null}catch(e){}}
+try{speechSynthesis.onvoiceschanged=pickV;pickV()}catch(e){}
+var vok=false,vwarn=false;
+function vhint(){}
+function say(t){last=t;document.getElementById("bub").textContent=t;if(muted)return;if(!("speechSynthesis" in window)){vhint();return}try{var u=new SpeechSynthesisUtterance(t);u.lang="en-US";if(VO)u.voice=VO;u.rate=.8;u.pitch=1.8;u.volume=1;u.onstart=function(){vok=true;document.getElementById("vh").style.display="none"};u.onerror=vhint;setTimeout(function(){if(!vok)vhint()},2500);var go=function(){speechSynthesis.resume();speechSynthesis.speak(u)};if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,80)}else go()}catch(e){vhint()}}
+function tone(f,t,d,ty,v){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.2,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+var sfx={tap:function(){tone(660,0,.1)},ok:function(){[523,659,784,1047,1319,1568].forEach(function(f,i){tone(f,i*.1,.2,"triangle")})},no:function(){tone(220,0,.25,"sawtooth",.1);tone(170,.15,.3,"sawtooth",.1)}};
+function mute(){muted=!muted;document.getElementById("mu").textContent=muted?"🔇":"🔊";if(muted)try{speechSynthesis.cancel()}catch(e){}else sfx.tap()}
+function addStar(){stars++;try{localStorage.setItem("ch_stars",stars)}catch(e){}document.getElementById("st").textContent="⭐ "+stars}
+function $(h){document.getElementById("v").innerHTML=h}
+function M(){return document.getElementById("m")}
+function rnd(n){return Math.floor(Math.random()*n)}
+function shuffle(a){return a.sort(function(){return Math.random()-.5})}
+function show(b,k){if(!k)run++;document.getElementById("bk").style.visibility=b?"visible":"hidden";document.getElementById("st").textContent="⭐ "+stars}
+function nums(a,mn){mn=mn||0;var o=[a];while(o.length<3){var x=a+rnd(7)-3;if(x>=mn&&o.indexOf(x)<0)o.push(x)}return o}
+function mk(q,s,o,a,f){o=shuffle(o.slice());f=f||{};f.q=q;f.s=s;f.o=o;f.a=o.indexOf(a);return f}
+var GL=[["maths","➕","Maths"],["word","🖼️","Word Quiz"],["letter","🔤","Letter Match"],["missing","🔢","Missing Number"],["count","🧮","Count It"],["big","⚖️","Bigger?"],["colour","🎨","Colours"],["odd","🧩","Odd One Out"],["memory","🃏","Memory"],["spell","✏️","Spell It"],["balloon","🎈","Balloon Pop"],["star","⭐","Star Catch"],["simon","🎵","Copy Me"],["dice","🎲","Dice Add"],["opp","↔️","Opposites"],["pat","🔴","Patterns"],["tq","✖️","Table Quiz"],["shape","🔷","Shapes"],["eo","🎯","Even or Odd"],["days","📅","Days & Months"]];
+function home(){show(0);sfx.tap();var t="";GL.forEach(function(g,i){t+='<button class="tile '+COL[i%3]+'" onclick="lvs(\''+g[0]+'\')"><span>'+g[1]+'</span>'+g[2]+'<small>Lv '+mx(g[0])+' / 100</small></button>'});
+$('<img class="logo" src="'+LOGO+'" alt="Rudraraj Kids"><h1 class="brand"><span>रुद्रराज</span><em>Kids</em></h1><div class="nav"><button class="big o" onclick="abc(0)">🔤 Learn ABC</button><button class="big b" onclick="num(1)">🔢 Learn 1–100</button></div><button class="big g" onclick="tbl(2)" style="margin-top:12px">✖️ Tables 1 to 50</button><div class="tiles">'+t+'</div>');say("Hi! I am Chicku the owl. Learn the ABC, or pick a game!")}
+function abc(i,au){show(1,au);var w=W[i],k="";W.forEach(function(x,j){k+='<button class="key'+(j==i?" on":"")+'" onclick="abc('+j+')">'+x[0]+'</button>'});
+$('<div class="stage"><div class="letter pop">'+w[0]+' '+w[0].toLowerCase()+'</div><div class="pic pop" onclick="abc('+i+')">'+w[2]+'</div><div class="word">'+w[0]+' for '+w[1]+'</div></div><div class="grid">'+k+'</div><div class="nav"><button class="big o" onclick="abc('+((i+25)%26)+')">◀</button><button class="big o" onclick="abc('+((i+1)%26)+')">▶</button></div><button class="big b" onclick="autoABC('+i+')">▶ Play A to Z</button>');
+sfx.tap();say(w[0]+" for "+w[1])}
+function testv(){sfx.ok();say("Hello! I am Chicku. A for Apple. One, two, three!")}
+function autoABC(i){run++;var t=run;(function s(j){if(t!=run)return;if(j>25){say("Great! You finished the alphabet!");return}abc(j,1);setTimeout(function(){s(j+1)},2200)})(i)}
+var ON=["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],TN=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function nw(n){return n==100?"one hundred":n<20?ON[n]:TN[Math.floor(n/10)]+(n%10?" "+ON[n%10]:"")}
+function num(n,au){show(1,au);var k="";for(var j=1;j<=100;j++)k+='<button class="key'+(j==n?" on":"")+'" onclick="num('+j+')">'+j+'</button>';
+$('<div class="stage"><div class="letter pop">'+n+'</div><div class="word">'+nw(n)+'</div></div><div class="ng">'+k+'</div><div class="nav"><button class="big b" onclick="num('+(n>1?n-1:100)+')">◀</button><button class="big b" onclick="num('+(n<100?n+1:1)+')">▶</button></div><button class="big o" onclick="autoNum('+n+')">▶ Count up to 100</button>');
+tone(300+n*8,0,.15,"triangle");say(nw(n))}
+function autoNum(n){run++;var t=run;(function s(j){if(t!=run)return;if(j>100){sfx.ok();say("Wow! You counted to one hundred!");return}num(j,1);setTimeout(function(){s(j+1)},1000)})(n)}
+var PIP=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+function die(n){var h='<span class="die">';for(var i=0;i<9;i++)h+='<i'+(PIP[n-1].indexOf(i)>=0?' class="p"':'')+'></i>';return h+'</span>'}
+G.dice=function(){var a=rnd(6)+1,b=rnd(6)+1,r=a+b;return mk('<div>'+die(a)+die(b)+'</div>','Roll the dice! What is the total of both dice?',nums(r,2),r)};
+var OP=[["Hot","Cold"],["Big","Small"],["Up","Down"],["Day","Night"],["Happy","Sad"],["Fast","Slow"],["Open","Close"],["Old","New"],["Tall","Short"],["Full","Empty"]];
+G.opp=function(){var p=OP[rnd(10)],r=rnd(2),s=p[r],a=p[1-r],o=[a];while(o.length<3){var x=OP[rnd(10)][rnd(2)];if(o.indexOf(x)<0&&x!=s)o.push(x)}return mk('<div class="q" style="font-size:38px">Opposite of <b class="qm">'+s+'</b>?</div>','What is the opposite of '+s+'?',o,a,{w:1})};
+var PC=["🔴","🔵","🟢","🟡","🟣"];
+G.pat=function(){var c=shuffle(PC.slice()).slice(0,3),k=rnd(3),s=k==0?[c[0],c[1],c[0],c[1],c[0]]:k==1?[c[0],c[0],c[1],c[0],c[0],c[1],c[0]]:[c[0],c[1],c[2],c[0],c[1]],a=k==0?c[1]:k==1?c[0]:c[2];return mk('<div class="q" style="font-size:36px">'+s.join(" ")+' ❓</div>','What comes next in the pattern?',c,a,{e:1})};
+function balloon(){show(1);var n=rnd(20)+1,o=[n];while(o.length<5){var x=rnd(20)+1;if(o.indexOf(x)<0)o.push(x)}shuffle(o);Q={a:n};var C=["#ff5d73","#1fb6ee","#2fcf74","#ff9f1c","#9b4dff"],h='<div class="stage"><div class="q" style="font-size:36px">Pop number <b class="qm">'+n+'</b>!</div></div><div class="bal">';
+o.forEach(function(x,i){h+='<button class="bl" style="background:'+C[i]+';animation-delay:'+(i*.3)+'s" onclick="bpop(this,'+x+')">'+x+'</button>'});
+$(h+'</div><div class="msg" id="m"></div>');say("Pop the balloon with number "+n+"!")}
+function bpop(el,x){if(x==Q.a){el.textContent="💥";el.style.animation="none";tone(900,0,.08,"square",.15);win("Pop! Great job!")}else bad(el)}
+function star(){show(1);Q={s:0,t:15};$('<div class="stage" style="padding:6px"><div class="q" style="font-size:30px">Catch the star! <span id="sc">0</span> ⭐ &nbsp; ⏱ <span id="tm">15</span></div></div><div class="arena" id="ar"><button class="mv" id="mv" onclick="catchS()">⭐</button></div><div class="msg" id="m"></div>');say("Tap the moving star as many times as you can!");var t=run;mvS();Q.i=setInterval(function(){if(t!=run){clearInterval(Q.i);return}Q.t--;var e=document.getElementById("tm");if(e)e.textContent=Q.t;mvS();if(Q.t<=0){clearInterval(Q.i);fin()}},1000)}
+function mvS(){var b=document.getElementById("mv");if(!b)return;b.style.left=rnd(78)+"%";b.style.top=rnd(70)+"%"}
+function catchS(){Q.s++;document.getElementById("sc").textContent=Q.s;tone(500+Q.s*40,0,.12,"triangle");mvS()}
+function again(){play("star")}
+function fin(){var n=Q.s;M().innerHTML='You caught '+n+'! 🎉<button class="big b" onclick="again()" style="margin-top:10px">Play again</button>';say("Time up! You caught "+n+" stars!");sfx.ok();for(var i=0;i<Math.min(n,5);i++)addStar();document.getElementById("ar").style.opacity=.4}
+var SC=["#ff5d73","#1fb6ee","#2fcf74","#ffd21f"],SF=[262,330,392,523];
+function simon(){show(1);Q={seq:[],i:0,lock:1};var h='<div class="stage"><div class="q" style="font-size:30px" id="sl">Watch me!</div></div><div class="pads">';
+SC.forEach(function(c,i){h+='<button class="pad" id="p'+i+'" style="background:'+c+'" onclick="padT('+i+')"></button>'});
+$(h+'</div><div class="msg" id="m"></div>');say("Watch the colours, then copy me!");sround()}
+function lit(i){var p=document.getElementById("p"+i);if(!p)return;tone(SF[i],0,.35,"triangle");p.classList.add("on");setTimeout(function(){p.classList.remove("on")},350)}
+function sround(){Q.seq.push(rnd(4));Q.i=0;Q.lock=1;var t=run;Q.seq.forEach(function(x,k){setTimeout(function(){if(t==run)lit(x)},900+k*650)});setTimeout(function(){if(t==run){Q.lock=0;var l=document.getElementById("sl");if(l)l.textContent="Your turn!"}},900+Q.seq.length*650)}
+function padT(i){if(Q.lock)return;lit(i);var t=run;if(i==Q.seq[Q.i]){Q.i++;if(Q.i==Q.seq.length){Q.lock=1;addStar();sfx.ok();M().textContent="Great! Round "+Q.seq.length+" done! ⭐";setTimeout(function(){if(t==run){M().textContent="";document.getElementById("sl").textContent="Watch me!";sround()}},1400)}}else{sfx.no();Q.lock=1;M().textContent="Oops! Let us try again.";Q.seq=[];setTimeout(function(){if(t==run){M().textContent="";document.getElementById("sl").textContent="Watch me!";sround()}},1500)}}
+function tbl(n){show(1);var k="",r="";for(var j=1;j<=50;j++)k+='<button class="key'+(j==n?" on":"")+'" onclick="tbl('+j+')">'+j+'</button>';
+for(var i=1;i<=10;i++)r+='<div class="trow"><span>'+n+' × '+i+'</span><b>'+(n*i)+'</b></div>';
+$('<div class="stage"><div class="word" style="margin-bottom:6px">Table of '+n+'</div>'+r+'</div><div class="ng">'+k+'</div><div class="nav"><button class="big g" onclick="tbl('+(n>1?n-1:50)+')">◀</button><button class="big g" onclick="tbl('+(n<50?n+1:1)+')">▶</button></div>');
+tone(250+n*10,0,.15,"triangle");say("Table of "+n)}
+G.tq=function(){var a=rnd(19)+2,b=rnd(9)+2,r=a*b,o=[r],c=[r+a,r-b,r+b,r-a,r+1,r-1];for(var i=0;i<c.length&&o.length<3;i++)if(c[i]>0&&o.indexOf(c[i])<0)o.push(c[i]);return mk('<div class="q">'+a+' × '+b+' = ?</div>',a+' times '+b+'. What is the answer?',o,r)};
+G.maths=function(){var a=rnd(10)+1,b=rnd(10)+1,p=rnd(2)==0;if(!p&&b>a){var t=a;a=b;b=t}var r=p?a+b:a-b;return mk('<div class="q">'+a+(p?' + ':' − ')+b+' = ?</div>',a+(p?' plus ':' minus ')+b+'. What is the answer?',nums(r),r)};
+G.word=function(){var w=W[rnd(26)],o=[w[1]];while(o.length<3){var x=W[rnd(26)][1];if(o.indexOf(x)<0)o.push(x)}return mk('<div class="pic">'+w[2]+'</div>','What is this? Is it '+o.join(", or ")+'?',o,w[1],{w:1})};
+G.letter=function(){var w=W[rnd(26)],o=[w[2]];while(o.length<3){var x=W[rnd(26)][2];if(o.indexOf(x)<0)o.push(x)}return mk('<div class="letter">'+w[0]+'</div>','Which picture starts with the letter '+w[0]+'?',o,w[2],{e:1})};
+G.missing=function(){var d=[1,2,5,10][rnd(4)],s=d*(rnd(5)+1),a=s+3*d,q=[0,1,2,3,4].map(function(i){return i==3?'<b class="qm">?</b>':s+i*d}).join(", ");return mk('<div class="q" style="font-size:40px">'+q+'</div>','What number is missing?',nums(a),a)};
+G.count=function(){var n=rnd(9)+1,e=["🍎","⭐","🐟","🎈","🍓","🐥"][rnd(6)],t="";for(var i=0;i<n;i++)t+=e;return mk('<div class="q" style="font-size:44px">'+t+'</div>','Count them! How many are there?',nums(n,1),n)};
+G.big=function(){var a=rnd(20)+1,b;do{b=rnd(20)+1}while(b==a);return mk('<div class="q">'+a+' or '+b+'?</div>','Which number is bigger, '+a+' or '+b+'?',[a,b],Math.max(a,b))};
+var CL=[["Red","#ff3b3b"],["Blue","#2f6bff"],["Green","#2fcf4a"],["Yellow","#ffd21f"],["Purple","#9b4dff"],["Orange","#ff8a1f"],["Pink","#ff6fb5"]];
+G.colour=function(){var c=CL[rnd(7)],o=[c[0]];while(o.length<3){var x=CL[rnd(7)][0];if(o.indexOf(x)<0)o.push(x)}return mk('<div class="dot" style="background:'+c[1]+'"></div>','What colour is this?',o,c[0],{n:1})};
+var GR=[["🐶","🐱","🐰","🐯","🐘"],["🍎","🍌","🍇","🍊","🍓"],["🚗","🚌","🚲","✈️","🚂"]];
+G.odd=function(){var i=rnd(3),j=(i+1+rnd(2))%3,s=shuffle(GR[i].slice()).slice(0,3),x=GR[j][rnd(5)];return mk('<div class="q" style="font-size:32px">Which one is different?</div>','Which one is different? Tap the odd one out.',s.concat([x]),x,{e:1})};
+function play(id){cg=id;sfx.tap();if(id=="balloon")return balloon();if(id=="star")return star();if(id=="simon")return simon();if(id=="memory")return memory();if(id=="spell")return spell();show(1);Q=G[id](lvl(id));var h=lvb(lvl(id))+'<div class="stage">'+Q.q+'</div><div class="opts">';
+Q.o.forEach(function(x,i){h+='<button class="opt '+(Q.n?'n':Q.e?'e':COL[i%3]+(Q.w?' w':''))+'" onclick="pick(this,'+i+')">'+x+'</button>'});
+$(h+'</div><div class="msg" id="m"></div>');say(Q.s)}
+function win(t){sfx.ok();addStar();M().textContent="Great job! 🎉";say(t||"Great job! You got a star!");var k=run;setTimeout(function(){if(k==run)play(cg)},1600)}
+function bad(el){sfx.no();el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");M().textContent="Try again 💪";say("Oops! Try again.")}
+function pick(el,i){if(i==Q.a)win();else bad(el)}
+var SP=[["CAT","🐱"],["DOG","🐶"],["SUN","☀️"],["HAT","🎩"],["VAN","🚐"],["FISH","🐟"],["LION","🦁"],["BALL","⚽"],["KITE","🪁"]];
+function spell(){show(1);var p=SP[rnd(SP.length)],L=shuffle(p[0].split("")),s="";Q={w:p[0],i:0};
+for(var k=0;k<p[0].length;k++)s+='<span class="slot" id="s'+k+'">&nbsp;</span>';
+var h='<div class="stage"><div class="pic">'+p[1]+'</div><div>'+s+'</div></div><div class="opts">';
+L.forEach(function(c,i){h+='<button class="opt '+COL[i%3]+'" onclick="sp(this,\''+c+'\')">'+c+'</button>'});
+$(h+'</div><div class="msg" id="m"></div>');say("Spell the word. Tap the letters in order.")}
+function sp(el,c){if(c==Q.w[Q.i]){sfx.tap();document.getElementById("s"+Q.i).textContent=c;el.style.visibility="hidden";Q.i++;if(Q.i==Q.w.length)win(Q.w.split("").join(" ")+". "+Q.w+"! Great spelling!")}else bad(el)}
+function memory(){show(1);var e=shuffle(W.slice()).slice(0,6).map(function(x){return x[2]});var d=shuffle(e.concat(e));Q={d:d,f:[],n:0,lock:0};var h='<div class="cards">';
+d.forEach(function(x,i){h+='<button class="card" id="c'+i+'" onclick="flip('+i+')">❓</button>'});
+$(h+'</div><div class="msg" id="m"></div>');say("Find the matching pairs!")}
+function flip(i){if(Q.lock)return;var b=document.getElementById("c"+i);if(b.dataset.on)return;b.textContent=Q.d[i];b.dataset.on=1;sfx.tap();Q.f.push(i);
+if(Q.f.length==2){var a=Q.f[0],c=Q.f[1];Q.f=[];if(Q.d[a]==Q.d[c]){Q.n++;if(Q.n==6)win("You found all the pairs!");else{sfx.ok();say("A match!")}}
+else{Q.lock=1;setTimeout(function(){[a,c].forEach(function(k){var z=document.getElementById("c"+k);z.textContent="❓";delete z.dataset.on});Q.lock=0},800)}}}
+var LV={};
+function lvl(id){if(!LV[id]){var v=1;try{v=parseInt(localStorage.getItem("ch_lv_"+id))||1}catch(e){}LV[id]=Math.min(Math.max(v,1),100)}return LV[id]}
+function lvUp(id){var v=lvl(id);if(v<100){LV[id]=v+1;try{localStorage.setItem("ch_lv_"+id,v+1)}catch(e){}}}
+function lvb(L){return '<div class="lvl">Level '+L+' / 100<em><i style="width:'+L+'%"></i></em></div>'}
+function R(a,b){return a+rnd(b-a+1)}
+function nopt(L){return 3+(L>33?1:0)+(L>66?1:0)}
+function pk(a,f,n,ex){var o=[a],g=0;while(o.length<n&&g++<300){var x=f();if(x!=ex&&o.indexOf(x)<0)o.push(x)}return o}
+function nm(a,n,mn){mn=mn||0;var o=[a],g=0;while(o.length<n&&g++<300){var x=a+rnd(11)-5;if(x>=mn&&o.indexOf(x)<0)o.push(x)}return o}
+function win(t){var id=cg,L=lvl(id);sfx.ok();addStar();lvUp(id);M().textContent=L>=100?"You finished all 100 levels! 🏆":"Level "+L+" done! ⭐ Next: Level "+(L+1);say(t||"Great job!");var k=run;setTimeout(function(){if(k==run)play(cg)},1600)}
+G.maths=function(L){var m=Math.min(5+Math.ceil(L/2),50),a=R(1,m),b=R(1,m),p=rnd(2)==0;if(!p&&b>a){var t=a;a=b;b=t}var r=p?a+b:a-b;return mk('<div class="q">'+a+(p?' + ':' − ')+b+' = ?</div>','What is '+a+(p?' plus ':' minus ')+b+'?',nm(r,nopt(L)),r)};
+G.word=function(L){var w=W[rnd(26)];return mk('<div class="pic">'+w[2]+'</div>','What is this?',pk(w[1],function(){return W[rnd(26)][1]},nopt(L)),w[1],{w:1})};
+G.letter=function(L){var w=W[rnd(26)],lc=L>40&&rnd(2)==0;return mk('<div class="letter">'+(lc?w[0].toLowerCase():w[0])+'</div>','Which picture starts with this letter?',pk(w[2],function(){return W[rnd(26)][2]},nopt(L)),w[2],{e:1})};
+G.missing=function(L){var D=L<20?[1,2]:L<45?[1,2,5,10]:L<75?[2,3,4,5,10]:[3,4,6,7,8,9,10,20],d=D[rnd(D.length)],s=d*R(1,5+Math.floor(L/10)),pos=L<30?3:R(1,4),a=s+pos*d,q=[0,1,2,3,4].map(function(i){return i==pos?'<b class="qm">?</b>':s+i*d}).join(', ');return mk('<div class="q" style="font-size:36px">'+q+'</div>','Which number is missing?',nm(a,nopt(L),1),a)};
+G.count=function(L){var n=R(1,Math.min(5+Math.ceil(L/6),24)),e=['🍎','⭐','🐟','🎈','🍓','🐥'][rnd(6)],t='';for(var i=0;i<n;i++)t+=e;return mk('<div class="q" style="font-size:'+(n>12?32:44)+'px">'+t+'</div>','Count them! How many are there?',nm(n,nopt(L),1),n)};
+G.big=function(L){var m=10+L,gap=L<30?m:Math.max(3,Math.round(40-L/3)),c=L>60?3:2,a=R(1,m),o=[a],g=0;while(o.length<c&&g++<100){var x=Math.max(1,a+R(-gap,gap));if(o.indexOf(x)<0)o.push(x)}var sm=L>20&&rnd(2)==0,r=sm?Math.min.apply(0,o):Math.max.apply(0,o),w=sm?'smaller':'bigger';return mk('<div style="font-size:24px;font-weight:700">Which is '+w+'?</div><div class="q" style="font-size:44px">'+o.join(' or ')+'</div>','Which number is '+w+'?',o,r)};
+G.colour=function(L){var c=CL[rnd(7)];return mk('<div class="dot" style="background:'+c[1]+'"></div>','What colour is this?',pk(c[0],function(){return CL[rnd(7)][0]},nopt(L)),c[0],{n:1})};
+G.odd=function(L){var ns=Math.min(3+Math.floor(L/34),5),i=rnd(3),j=(i+1+rnd(2))%3,s=shuffle(GR[i].slice()).slice(0,ns),x=GR[j][rnd(5)];return mk('<div class="q" style="font-size:32px">Which one is different?</div>','Find the odd one out!',s.concat([x]),x,{e:1})};
+G.dice=function(L){var c=L>50?3:2,r=0,h='<div>';for(var i=0;i<c;i++){var v=rnd(6)+1;r+=v;h+=die(v)}return mk(h+'</div>','What is the total of all the dice?',nm(r,nopt(L),c),r)};
+var OP=[['Hot','Cold'],['Big','Small'],['Up','Down'],['Day','Night'],['Happy','Sad'],['Fast','Slow'],['Open','Close'],['Old','New'],['Tall','Short'],['Full','Empty'],['Left','Right'],['Wet','Dry'],['Hard','Soft'],['Light','Dark'],['Inside','Outside'],['Early','Late'],['Near','Far'],['Clean','Dirty'],['Fat','Thin'],['Push','Pull']];
+G.opp=function(L){var p=OP[rnd(20)],r=rnd(2),s=p[r],a=p[1-r];return mk('<div class="q" style="font-size:38px">Opposite of <b class="qm">'+s+'</b>?</div>','What is the opposite of '+s+'?',pk(a,function(){return OP[rnd(20)][rnd(2)]},nopt(L),s),a,{w:1})};
+G.pat=function(L){var K=Math.min(1+Math.floor(L/20),4),k=rnd(K+1),c=shuffle(PC.slice()).slice(0,4),A=c[0],B=c[1],C=c[2],D=c[3],T=[[[A,B,A,B,A],B],[[A,A,B,A,A,B,A],A],[[A,B,C,A,B],C],[[A,A,B,B,A,A],B],[[A,B,C,D,A,B,C],D]][k];return mk('<div class="q" style="font-size:34px">'+T[0].join(' ')+' ❓</div>','What comes next in the pattern?',k==4?c:c.slice(0,3),T[1],{e:1})};
+G.tq=function(L){var a=R(2,Math.min(5+Math.ceil(L/6),25)),b=R(2,Math.min(3+Math.ceil(L/12),12)),r=a*b,o=[r],c=shuffle([r+a,r-b,r+b,r-a,r+1,r-1,r+10,r-10]);for(var i=0;i<c.length&&o.length<nopt(L);i++)if(c[i]>0&&o.indexOf(c[i])<0)o.push(c[i]);return mk('<div class="q">'+a+' × '+b+' = ?</div>','What is '+a+' times '+b+'?',o,r)};
+var SW=[[['CAT','🐱'],['DOG','🐶'],['SUN','☀️'],['HAT','🎩'],['VAN','🚐'],['PIG','🐷'],['BUS','🚌'],['CAR','🚗']],[['FISH','🐟'],['LION','🦁'],['BALL','⚽'],['KITE','🪁'],['DUCK','🦆'],['FROG','🐸'],['MILK','🥛'],['CAKE','🍰'],['STAR','⭐'],['MOON','🌙']],[['APPLE','🍎'],['TIGER','🐯'],['ZEBRA','🦓'],['MANGO','🥭'],['HORSE','🐴'],['PIZZA','🍕'],['GRAPE','🍇'],['PANDA','🐼']],[['BANANA','🍌'],['ORANGE','🍊'],['RABBIT','🐰'],['PARROT','🦜'],['MONKEY','🐵'],['TURTLE','🐢']]];
+function spell(){var L=lvl('spell'),P=SW[L<=30?0:L<=60?1:L<=85?2:3],p=P[rnd(P.length)],Ls=shuffle(p[0].split('')),s='';show(1);Q={w:p[0],i:0};for(var k=0;k<p[0].length;k++)s+='<span class="slot" id="s'+k+'">&nbsp;</span>';
+var h=lvb(L)+'<div class="stage"><div class="pic">'+p[1]+'</div><div>'+s+'</div></div><div class="opts">';
+Ls.forEach(function(c,i){h+='<button class="opt '+COL[i%3]+'" onclick="sp(this,\''+c+'\')">'+c+'</button>'});
+$(h+'</div><div class="msg" id="m"></div>');say('Spell the word. Tap the letters in order.')}
+function memory(){var L=lvl('memory'),np=Math.min(3+Math.floor(L/20),8);show(1);var e=shuffle(W.slice()).slice(0,np).map(function(x){return x[2]}),d=shuffle(e.concat(e));Q={d:d,f:[],n:0,np:np,lock:0};var h=lvb(L)+'<div class="cards">';
+d.forEach(function(x,i){h+='<button class="card" id="c'+i+'" onclick="flip('+i+')">❓</button>'});
+$(h+'</div><div class="msg" id="m"></div>');say('Find the matching pairs!')}
+function flip(i){if(Q.lock)return;var b=document.getElementById('c'+i);if(b.dataset.on)return;b.textContent=Q.d[i];b.dataset.on=1;sfx.tap();Q.f.push(i);if(Q.f.length==2){var a=Q.f[0],c=Q.f[1];Q.f=[];if(Q.d[a]==Q.d[c]){Q.n++;if(Q.n==Q.np)win('You found all the pairs!');else{sfx.ok();say('A match!')}}else{Q.lock=1;setTimeout(function(){[a,c].forEach(function(k){var z=document.getElementById('c'+k);z.textContent='❓';delete z.dataset.on});Q.lock=0},800)}}}
+function balloon(){var L=lvl('balloon'),mx=Math.min(10+L,100),nb=Math.min(4+Math.floor(L/25),8),n=R(1,mx),o=[n],g=0;while(o.length<nb&&g++<300){var x=R(1,mx);if(o.indexOf(x)<0)o.push(x)}shuffle(o);var big=L>50&&rnd(2)==0;Q={a:big?Math.max.apply(0,o):n};show(1);var C=['#ff5d73','#1fb6ee','#2fcf74','#ff9f1c','#9b4dff','#ff6fb5','#14b8a6','#eab308'],h=lvb(L)+'<div class="stage"><div class="q" style="font-size:34px">'+(big?'Pop the <b class="qm">biggest</b> number!':'Pop number <b class="qm">'+n+'</b>!')+'</div></div><div class="bal">';
+o.forEach(function(x,i){h+='<button class="bl" style="background:'+C[i]+';animation-delay:'+(i*.3)+'s" onclick="bpop(this,'+x+')">'+x+'</button>'});
+$(h+'</div><div class="msg" id="m"></div>');say(big?'Pop the biggest number!':'Pop the balloon with number '+n+'!')}
+function star(){var L=lvl('star'),tg=3+Math.floor(L/10),iv=Math.max(1100-L*7,400);show(1);Q={s:0,t:15,tg:tg,done:0};$(lvb(L)+'<div class="stage" style="padding:6px"><div class="q" style="font-size:28px">Catch '+tg+' stars! <span id="sc">0</span>/'+tg+' ⏱ <span id="tm">15</span></div></div><div class="arena" id="ar"><button class="mv" id="mv" onclick="catchS()">⭐</button></div><div class="msg" id="m"></div>');say('Tap the moving star!');var t=run;mvS();Q.m=setInterval(function(){if(t!=run){clearInterval(Q.m);return}mvS()},iv);Q.i=setInterval(function(){if(t!=run){clearInterval(Q.i);clearInterval(Q.m);return}Q.t--;var e=document.getElementById('tm');if(e)e.textContent=Q.t;if(Q.t<=0)sfin()},1000)}
+function catchS(){if(Q.done)return;Q.s++;document.getElementById('sc').textContent=Q.s;tone(500+Q.s*40,0,.12,'triangle');if(Q.s>=Q.tg)sfin();else mvS()}
+function sfin(){if(Q.done)return;Q.done=1;clearInterval(Q.i);clearInterval(Q.m);if(Q.s>=Q.tg)win('Wow! You caught them all!');else{M().innerHTML='Time up! You caught '+Q.s+'.<button class="big b" onclick="again()" style="margin-top:10px">Try again</button>';sfx.no();say('Time up! Try again.')}}
+function simon(){var L=lvl('simon');show(1);Q={seq:[],i:0,lock:1};var h=lvb(L)+'<div class="stage"><div class="q" style="font-size:30px" id="sl">Watch me!</div></div><div class="pads">';
+SC.forEach(function(c,i){h+='<button class="pad" id="p'+i+'" style="background:'+c+'" onclick="padT('+i+')"></button>'});
+$(h+'</div><div class="msg" id="m"></div>');say('Watch the colours, then copy me!');sround()}
+function sround(){var L=lvl('simon'),n=Math.min(1+Math.ceil(L/9),12),gp=Math.max(650-L*3,350);Q.seq=[];for(var i=0;i<n;i++)Q.seq.push(rnd(4));Q.i=0;Q.lock=1;var t=run;Q.seq.forEach(function(x,k){setTimeout(function(){if(t==run)lit(x)},900+k*gp)});setTimeout(function(){if(t==run){Q.lock=0;var l=document.getElementById('sl');if(l)l.textContent='Your turn!'}},900+n*gp)}
+function padT(i){if(Q.lock)return;lit(i);var t=run;if(i==Q.seq[Q.i]){Q.i++;if(Q.i==Q.seq.length){Q.lock=1;win('Great job!')}}else{sfx.no();Q.lock=1;M().textContent='Oops! Let us try again.';setTimeout(function(){if(t==run){M().textContent='';document.getElementById('sl').textContent='Watch me!';sround()}},1500)}}
+var SEED=null,PR={},SEL={};
+function rnd(n){if(SEED===null)return Math.floor(Math.random()*n);SEED=(Math.imul(SEED,1664525)+1013904223)>>>0;return Math.floor(SEED/4294967296*n)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function seeded(id,fn){SEED=hs(id+':'+lvl(id));try{return fn()}finally{SEED=null}}
+function mx(id){if(!PR[id]){var v=1;try{v=parseInt(localStorage.getItem('ch_lv_'+id))||1}catch(e){}PR[id]=Math.min(Math.max(v,1),100)}return PR[id]}
+function lvl(id){return SEL[id]||mx(id)}
+function lvUp(id){var L=lvl(id),m=mx(id);if(L>=m&&m<100){PR[id]=m+1;try{localStorage.setItem('ch_lv_'+id,m+1)}catch(e){}}SEL[id]=Math.min(L+1,100)}
+function go(id,L){SEL[id]=L;play(id)}
+function lvs(id){show(1);var m=mx(id),n=GL.filter(function(g){return g[0]==id})[0],h='<div class="stage" style="padding:8px"><div class="word">'+n[1]+' '+n[2]+'</div><div style="font-size:18px;font-weight:700">Pick a level</div></div><div class="ng">';
+for(var i=1;i<=100;i++)h+=i<=m?'<button class="key'+(i==m?' on':'')+'" onclick="go(\''+id+'\','+i+')">'+i+'</button>':'<button class="key lk" disabled>🔒</button>';
+$(h+'</div><button class="big o" onclick="go(\''+id+'\','+m+')" style="margin-top:14px">▶ Play level '+m+'</button>');say('Pick a level!')}
+function play(id){cg=id;sfx.tap();var L=lvl(id),CU={balloon:balloon,star:star,simon:simon,memory:memory,spell:spell};if(CU[id])return seeded(id,CU[id]);show(1);Q=seeded(id,function(){return G[id](L)});var h=lvb(L)+'<div class="stage">'+Q.q+'</div><div class="opts">';
+Q.o.forEach(function(x,i){h+='<button class="opt '+(Q.n?'n':Q.e?'e':COL[i%3]+(Q.w?' w':''))+'" onclick="pick(this,'+i+')">'+x+'</button>'});
+$(h+'</div><div class="msg" id="m"></div>');say(Q.s)}
+var SHP=[['Circle','<circle cx="50" cy="50" r="38" fill="#ff5d73"/>'],['Square','<rect x="14" y="14" width="72" height="72" rx="4" fill="#1fb6ee"/>'],['Triangle','<polygon points="50,10 92,88 8,88" fill="#2fcf74"/>'],['Star','<polygon points="50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38" fill="#ffb400"/>'],['Rectangle','<rect x="8" y="26" width="84" height="48" rx="4" fill="#9b4dff"/>'],['Diamond','<polygon points="50,6 90,50 50,94 10,50" fill="#ff6fb5"/>'],['Oval','<ellipse cx="50" cy="50" rx="42" ry="28" fill="#14b8a6"/>'],['Heart','<path d="M50 88 C10 56 6 28 28 20 C40 16 48 24 50 30 C52 24 60 16 72 20 C94 28 90 56 50 88Z" fill="#ef4444"/>'],['Pentagon','<polygon points="50,8 92,38 76,90 24,90 8,38" fill="#ff8a1f"/>'],['Hexagon','<polygon points="27,10 73,10 96,50 73,90 27,90 4,50" fill="#6366f1"/>']].map(function(x){return [x[0],'<svg viewBox="0 0 100 100" width="58" height="58">'+x[1]+'</svg>']});
+G.shape=function(L){var n=Math.min(4+2*Math.floor(L/25),10),S=SHP.slice(0,n),t=S[rnd(n)];return mk('<div class="q" style="font-size:36px">Which one is a <b class="qm">'+t[0]+'</b>?</div>','Find the '+t[0]+'!',pk(t[1],function(){return S[rnd(n)][1]},nopt(L)),t[1],{e:1})};
+G.eo=function(L){var m=Math.min(10+L*3,300);if(L>30&&rnd(2)==0){var ev=rnd(2)==0,f=function(p){return 2*R(1,Math.floor((m-1)/2))+p},a=f(ev?0:1),o=[a],g=0;while(o.length<nopt(L)&&g++<300){var x=f(ev?1:0);if(o.indexOf(x)<0)o.push(x)}return mk('<div class="q" style="font-size:36px">Which one is <b class="qm">'+(ev?'even':'odd')+'</b>?</div>','Pick the '+(ev?'even':'odd')+' number.',o,a)}var n=R(1,m);return mk('<div class="q">'+n+' is...</div>','Is '+n+' even or odd?',['Even','Odd'],n%2?'Odd':'Even',{w:1})};
+var DY=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+G.days=function(L){var mo=L>20&&rnd(2)==0,A=mo?MO:DY,n=A.length,i=rnd(n),k=L<40?1:R(1,L<70?2:3),dir=(L<15||rnd(2)==0)?1:-1,a=A[((i+dir*k)%n+n)%n],q=k==1?(dir>0?'What comes after ':'What comes before ')+A[i]+'?':'What is '+k+(mo?' months ':' days ')+(dir>0?'after ':'before ')+A[i]+'?';return mk('<div class="q" style="font-size:30px">'+q+'</div>',q,pk(a,function(){return A[rnd(n)]},nopt(L)),a,{w:1})};
+var TX=false;
+function tbl(n){show(1);var N=TX?20:10,k='',r='';for(var j=1;j<=50;j++)k+='<button class="key'+(j==n?' on':'')+'" onclick="tbl('+j+')">'+j+'</button>';
+for(var i=1;i<=N;i++)r+='<div class="trow"><span>'+n+' \u00d7 '+i+'</span><b>'+(n*i)+'</b></div>';
+$('<div class="stage"><div class="word" style="margin-bottom:6px">Table of '+n+'</div>'+r+'</div><button class="big b" onclick="TX=!TX;tbl('+n+')">'+(TX?'Show up to \u00d7 10':'Show up to \u00d7 20')+'</button><div class="ng">'+k+'</div><div class="nav"><button class="big g" onclick="tbl('+(n>1?n-1:50)+')">\u25c0</button><button class="big g" onclick="tbl('+(n<50?n+1:1)+')">\u25b6</button></div>');
+tone(250+n*10,0,.15,'triangle');say('Table of '+n)}
+var _pl=play;
+</script>
+<script>
+var CUR=null,hi=0,B={},NEW={};
+(function(){var g=Storage.prototype.getItem,s=Storage.prototype.setItem;
+Storage.prototype.getItem=function(k){return g.call(this,/^ch_/.test(k)&&CUR?CUR+':'+k:k)};
+Storage.prototype.setItem=function(k,v){return s.call(this,/^ch_/.test(k)&&CUR?CUR+':'+k:k,v)}})();
+function J(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+var AV=['🦁','🐯','🐼','🦊','🐸','🦄'],av=0;
+function start(){show(0);$('<img class="logo" src="'+LOGO+'" alt=""><h1 class="brand"><span>रुद्रराज</span><em>Kids</em></h1><div class="stage"><div class="ge">🎮</div><div class="word">Games · Books · Fun</div></div><button class="big g" onclick="enter()">▶ START</button>');say('Hi! I am Chicku. Tap start!')}
+function enter(){sfx.tap();try{var e=document.documentElement;(e.requestFullscreen?e.requestFullscreen():Promise.reject()).then(function(){return screen.orientation.lock('landscape')}).catch(function(){})}catch(x){}
+document.getElementById('rot').className='on';var c=localStorage.getItem('chu_cur');if(c&&J('chu_users',{})[c])login(c,1);else auth()}
+function pav(i){av=i;[].forEach.call(document.querySelectorAll('.avb'),function(b,j){b.className='key avb'+(j==i?' on':'')})}
+function auth(){show(0);var U=J('chu_users',{}),h='<div class="stage"><div class="word">Who is playing?</div>';
+Object.keys(U).forEach(function(n,i){h+='<button class="key" style="margin:3px;padding:2px 10px" onclick="document.getElementById(\'un\').value=this.dataset.n" data-n="'+n+'">'+U[n].a+' '+n+'</button>'});
+h+='<input class="inp" id="un" placeholder="Name" maxlength="12"><input class="inp" id="up" placeholder="PIN (4 numbers)" inputmode="numeric" maxlength="4" type="password"><div>';
+AV.forEach(function(a,i){h+='<button class="key avb'+(i==av?' on':'')+'" style="width:48px;margin:3px;font-size:26px" onclick="pav('+i+')">'+a+'</button>'});
+$(h+'</div></div><div class="nav"><button class="big o" onclick="sgn()">✨ Sign Up</button><button class="big b" onclick="lgn()">🔑 Log In</button></div><div class="msg" id="m"></div>');say('Make your player! Sign up or log in.')}
+function fv(){return[document.getElementById('un').value.replace(/[^\w\u0900-\u097F ]/g,'').trim(),document.getElementById('up').value]}
+function sgn(){var f=fv(),U=J('chu_users',{});if(!f[0]||!/^\d{4}$/.test(f[1]))return er('Enter a name and a 4 number PIN');if(U[f[0]])return er('Name taken. Use Log In!');U[f[0]]={p:f[1],a:AV[av]};localStorage.setItem('chu_users',JSON.stringify(U));login(f[0])}
+function lgn(){var f=fv(),u=J('chu_users',{})[f[0]];if(!u||u.p!=f[1])return er('Wrong name or PIN');login(f[0])}
+function er(t){sfx.no();M().textContent=t}
+function login(n,q){CUR=n;localStorage.setItem('chu_cur',n);PR={};LV={};SEL={};stars=parseInt(localStorage.getItem('ch_stars'))||0;sfx.ok();home();say('Welcome '+n+'!')}
+function logout(){CUR=null;localStorage.removeItem('chu_cur');start()}
+var NG=[['wsearch','🔎','Word Search'],['snake','🐍','Snake'],['dino','🦖','Dino Jump'],['mole','🐹','Whack a Mole'],['catch','🍎','Fruit Catcher'],['ttt','❌','Tic Tac Toe']];
+NG.forEach(function(g){GL.push(g)});
+function items(){var a=[['abc','🔤','Learn ABC','abc(0)'],['num','🔢','Learn 1–100','num(1)'],['tbl','✖️','Tables 1 to 50','tbl(2)'],['bks','📚','Story Books','bks()']];GL.forEach(function(g){a.push([g[0],g[1],g[2],"lvs('"+g[0]+"')",1])});return a}
+function hm(d){hi+=d;home()}
+function home(){show(0);sfx.tap();var a=items(),n=a.length;hi=(hi+n)%n;var g=a[hi],u=CUR?J('chu_users',{})[CUR]:0;
+$('<div class="car"><button class="ar" onclick="hm(-1)">◀</button><div class="gc '+COL[hi%3]+'" id="gc"><div class="ge">'+g[1]+'</div><div class="gn">'+g[2]+'</div><div class="gl">'+(g[4]?'Level '+mx(g[0])+' / 100':'Learn &amp; read')+'</div><button class="big" onclick="'+g[3]+'">▶ PLAY</button></div><button class="ar" onclick="hm(1)">▶</button></div><div class="gd">'+(hi+1)+' / '+n+' · swipe ↔</div><div class="who">'+(u?u.a+' '+CUR+' ':'')+'<button class="back" style="font-size:15px" onclick="logout()">Logout</button></div>');
+var x0,e=document.getElementById('gc');e.ontouchstart=function(t){x0=t.touches[0].clientX};e.ontouchend=function(t){var d=t.changedTouches[0].clientX-x0;if(Math.abs(d)>40)hm(d<0?1:-1)};say(g[2])}
+function lvs(id){show(1);var m=mx(id),n=GL.filter(function(g){return g[0]==id})[0],h='<div class="stage" style="padding:8px"><div class="word">'+n[1]+' '+n[2]+'</div><div style="font-size:16px;font-weight:700">❤️❤️❤️ Beat the 👹 BOSS on every 10th level!</div></div><div class="ng">';
+for(var i=1;i<=100;i++){var b=i%10==0;h+=i<=m?'<button class="key'+(i==m?' on':'')+'" onclick="go(\''+id+'\','+i+')">'+(b?'👹':i)+'</button>':'<button class="key lk" disabled>'+(b?'👹':'🔒')+'</button>'}
+$(h+'</div><button class="big o" onclick="go(\''+id+'\','+m+')" style="margin-top:12px">▶ Play level '+m+'</button>');say('Pick a level!')}
+var QG='maths,word,letter,missing,count,big,colour,odd,dice,opp,pat,tq,shape,eo,days'.split(',');
+function play(id){cg=id;sfx.tap();if(QG.indexOf(id)>=0)return hq(id,1);if(NEW[id]){show(1);B={id:id,L:lvl(id),d:0};return NEW[id](lvl(id))}return _pl(id)}
+function hl(){return'❤️'.repeat(B.l)+'🖤'.repeat(3-B.l)}
+function hq(id,f){var L=lvl(id);if(f)B={id:id,L:L,l:3,n:L%10==0?5:1,g:0,d:0};clearInterval(B.i);show(1);var t=run;Q=f?seeded(id,function(){return G[id](L)}):G[id](L);
+var h=lvb(L)+'<div class="hud"><span id="hl">'+hl()+'</span><span>'+(B.n>1?'👹 BOSS '+B.g+'/'+B.n:'')+'</span></div><div class="tb"><i id="tb"></i></div><div class="stage">'+Q.q+'</div><div class="opts">';
+Q.o.forEach(function(x,i){h+='<button class="opt '+(Q.n?'n':Q.e?'e':COL[i%3]+(Q.w?' w':''))+'" onclick="pick(this,'+i+')">'+x+'</button>'});
+$(h+'</div><div class="msg" id="m"></div>');say(Q.s);var T=L<8?0:Math.max(5,Math.round(24-L/5))+(B.n>1?4:0);
+if(T){B.t0=Date.now();B.i=setInterval(function(){if(t!=run||B.d){clearInterval(B.i);return}var r=1-(Date.now()-B.t0)/(T*1000),e=document.getElementById('tb');if(e)e.style.width=Math.max(r,0)*100+'%';if(r<=0){clearInterval(B.i);B.l--;if(B.l<=0)over();else{sfx.no();M().textContent='⏰ Too slow! 💔';var k=run;setTimeout(function(){if(k==run)hq(B.id,0)},900)}}},100)}}
+function pick(el,i){if(B.d)return;if(i==Q.a){clearInterval(B.i);B.g++;if(B.g>=B.n){B.d=1;if(B.n>1){addStar();addStar()}win()}else{sfx.ok();M().textContent='✅ '+B.g+'/'+B.n;var k=run;setTimeout(function(){if(k==run)hq(B.id,0)},700)}}
+else{B.l--;sfx.no();el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');document.getElementById('hl').textContent=hl();if(B.l<=0)over();else M().textContent='💔 Try again!'}}
+function over(){B.d=1;clearInterval(B.i);show(1);sfx.no();$('<div class="stage"><div class="ge">💀</div><div class="word">Game Over!</div><div>Level '+B.L+'</div></div><button class="big o" onclick="go(\''+B.id+'\','+B.L+')">🔁 Retry</button><button class="big b" onclick="lvs(\''+B.id+'\')">🗺️ Levels</button>');say('Game over! Try again. You can do it!')}
+function cv(w,h){return'<canvas id="cv" width="'+w+'" height="'+h+'" style="width:100%;max-width:520px;max-height:62vh;background:var(--card);border:3px solid var(--line);border-radius:18px;touch-action:none"></canvas>'}
+function hrt(n){document.getElementById('hl').textContent='❤️'.repeat(n)+'🖤'.repeat(3-n)}
+NEW.snake=function(L){var N=14,tg=3+Math.ceil(L/4),sp=Math.max(230-L*2,90),s=[[5,7],[4,7],[3,7]],d=[1,0],nd=d,f,sc=0,t=run;
+$(lvb(L)+'<div class="hud"><span>🍎 <b id="sc">0</b> / '+tg+'</span></div>'+cv(280,280)+'<div class="dp"><button class="key" onclick="sd(-1,0)">◀</button><button class="key" onclick="sd(0,-1)">▲</button><button class="key" onclick="sd(0,1)">▼</button><button class="key" onclick="sd(1,0)">▶</button></div><div class="msg" id="m"></div>');
+var c=document.getElementById('cv'),x=c.getContext('2d'),X0,Y0;function pf(){do{f=[rnd(N),rnd(N)]}while(s.some(function(p){return p[0]==f[0]&&p[1]==f[1]}))}pf();
+window.sd=function(a,b){if(a+d[0]!=0||b+d[1]!=0)nd=[a,b]};
+c.ontouchstart=function(e){X0=e.touches[0].clientX;Y0=e.touches[0].clientY};c.ontouchend=function(e){var a=e.changedTouches[0].clientX-X0,b=e.changedTouches[0].clientY-Y0;Math.abs(a)>Math.abs(b)?sd(a>0?1:-1,0):sd(0,b>0?1:-1)};
+var iv=setInterval(function(){if(t!=run){clearInterval(iv);return}d=nd;var h=[s[0][0]+d[0],s[0][1]+d[1]];if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=N||s.some(function(p){return p[0]==h[0]&&p[1]==h[1]})){clearInterval(iv);return over()}
+s.unshift(h);if(h[0]==f[0]&&h[1]==f[1]){sc++;tone(600+sc*30,0,.1);document.getElementById('sc').textContent=sc;if(sc>=tg){clearInterval(iv);return win('Wow! Snake master!')}pf()}else s.pop();
+x.clearRect(0,0,280,280);x.font='18px serif';x.fillText('🍎',f[0]*20,f[1]*20+17);s.forEach(function(p,i){x.fillStyle=i?'#2fcf74':'#0a8f4a';x.fillRect(p[0]*20+1,p[1]*20+1,18,18)})},sp)};
+NEW.dino=function(L){var tg=4+Math.ceil(L/3),t=run,y=0,v=0,ob=[],sc=0,sp=3+L*.04,gd=Math.max(300-L,180);
+$(lvb(L)+'<div class="hud"><span>🌵 <b id="sc">0</b> / '+tg+'</span></div>'+cv(480,160)+'<button class="big o" id="jb">⬆ JUMP</button><div class="msg" id="m"></div>');
+var c=document.getElementById('cv'),x=c.getContext('2d'),j=function(){if(y==0)v=9};c.onpointerdown=j;document.getElementById('jb').onpointerdown=j;
+var iv=setInterval(function(){if(t!=run){clearInterval(iv);return}if(y>0||v>0){y+=v;v-=.5;if(y<=0){y=0;v=0}}
+if(!ob.length||ob[ob.length-1].x<480-gd-rnd(90))ob.push({x:480,h:22+(L>30?rnd(14):0)});
+for(var i=0;i<ob.length;i++){var o=ob[i];o.x-=sp;if(o.x<-30){ob.splice(i,1);i--;sc++;document.getElementById('sc').textContent=sc;if(sc>=tg){clearInterval(iv);return win('Super jump!')}}else if(o.x<54&&o.x+24>30&&y<o.h){clearInterval(iv);return over()}}
+x.clearRect(0,0,480,160);x.fillStyle='#8886';x.fillRect(0,132,480,3);x.font='28px serif';x.fillText('🦖',30,132-y);ob.forEach(function(o){x.fillText('🌵',o.x,132)})},16)};
+NEW.mole=function(L){var tg=5+Math.ceil(L/3),sc=0,lv=3,t=run,gp=Math.max(950-L*6,400),cur=-1,k='',h='',i;
+for(i=0;i<9;i++)h+='<button class="key hole" id="h'+i+'" onclick="wh('+i+')"></button>';
+$(lvb(L)+'<div class="hud"><span id="hl">❤️❤️❤️</span><span>🐹 <b id="sc">0</b> / '+tg+'</span></div><div class="mg">'+h+'</div><div class="msg" id="m"></div>');
+window.wh=function(i){if(i!=cur)return;var e=document.getElementById('h'+i);cur=-1;e.textContent='💥';if(k=='🐹'){sc++;tone(700,0,.1);document.getElementById('sc').textContent=sc;if(sc>=tg){clearInterval(iv);win('Whack! You did it!')}}else{lv--;sfx.no();hrt(lv);if(lv<=0){clearInterval(iv);over()}}};
+var iv=setInterval(function(){if(t!=run){clearInterval(iv);return}for(var i=0;i<9;i++)document.getElementById('h'+i).textContent='';cur=rnd(9);k=L>25&&rnd(4)==0?'💣':'🐹';document.getElementById('h'+cur).textContent=k},gp)};
+NEW.catch=function(L){var tg=6+Math.ceil(L/3),sc=0,lv=3,t=run,bx=140,it=[],fr=0,sp=1.6+L*.03;
+$(lvb(L)+'<div class="hud"><span id="hl">❤️❤️❤️</span><span>🍎 <b id="sc">0</b> / '+tg+'</span></div>'+cv(320,200)+'<div class="msg" id="m"></div>');
+var c=document.getElementById('cv'),x=c.getContext('2d'),mv=function(e){var r=c.getBoundingClientRect(),p=(e.touches?e.touches[0]:e).clientX;bx=(p-r.left)/r.width*320-20};c.onpointermove=mv;c.ontouchmove=mv;
+var iv=setInterval(function(){if(t!=run){clearInterval(iv);return}fr++;if(fr%Math.max(46-Math.floor(L/3),18)==0)it.push({x:rnd(290),y:-20,b:L>10&&rnd(4)==0,e:['🍎','🍌','🍇','🍓'][rnd(4)]});
+it=it.filter(function(o){o.y+=sp;if(o.y>165&&o.y<195&&o.x>bx-24&&o.x<bx+44){if(o.b){lv--;sfx.no();hrt(lv)}else{sc++;tone(600,0,.08);document.getElementById('sc').textContent=sc}return false}return o.y<210});
+if(lv<=0){clearInterval(iv);return over()}if(sc>=tg){clearInterval(iv);return win('Great catching!')}
+x.clearRect(0,0,320,200);x.font='28px serif';it.forEach(function(o){x.fillText(o.b?'💣':o.e,o.x,o.y)});x.fillText('🧺',bx,195)},16)};
+NEW.ttt=function(L){var b=['','','','','','','','',''],t=run,d=0,W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],i,h='';
+function wn(p){return W.some(function(l){return l.every(function(i){return b[i]==p})})}
+function em(){var e=[];for(var i=0;i<9;i++)if(!b[i])e.push(i);return e}
+function mm(p){if(wn('O'))return 1;if(wn('X'))return -1;var e=em();if(!e.length)return 0;var r=p=='O'?-2:2;e.forEach(function(i){b[i]=p;var s=mm(p=='O'?'X':'O');b[i]='';if(p=='O'?s>r:s<r)r=s});return r}
+function ai(){var e=em(),m=e[rnd(e.length)];if(rnd(100)<Math.min(L*.85,85)){var r=-2;e.forEach(function(i){b[i]='O';var s=mm('X');b[i]='';if(s>r){r=s;m=i}})}b[m]='O'}
+function dr(){for(var i=0;i<9;i++)document.getElementById('t'+i).textContent=b[i]=='X'?'❌':b[i]=='O'?'⭕':''}
+function rs(){d=1;M().textContent='Draw! Try again 🤝';say('Draw! Try again.');var k=run;setTimeout(function(){if(k==run)play('ttt')},1400)}
+for(i=0;i<9;i++)h+='<button class="key hole" id="t'+i+'" onclick="tt('+i+')"></button>';
+$(lvb(L)+'<div class="word" style="font-size:22px">You are ❌ Beat the computer!</div><div class="mg">'+h+'</div><div class="msg" id="m"></div>');
+window.tt=function(i){if(d||b[i])return;b[i]='X';dr();if(wn('X')){d=1;return win('You beat the computer!')}if(!em().length)return rs();ai();dr();if(wn('O')){d=1;return over()}if(!em().length)rs()}};
+var WB='CAT,DOG,SUN,HAT,PIG,BUS,CAR,FISH,LION,BALL,KITE,DUCK,FROG,MILK,CAKE,STAR,MOON,APPLE,TIGER,ZEBRA,MANGO,HORSE,PIZZA,GRAPE,PANDA,BANANA,ORANGE,RABBIT,PARROT,MONKEY,TURTLE'.split(',');
+NEW.wsearch=function(L){var N=Math.min(6+Math.floor(L/15),10),nw=Math.min(3+Math.floor(L/15),8),D=[[1,0],[0,1]],g=[],ws=[],P=shuffle(WB.filter(function(w){return w.length<=N})),f=0,sel=-1,i,h='';
+if(L>30)D.push([1,1]);for(i=0;i<N*N;i++)g.push('');
+P.forEach(function(w){if(ws.length>=nw)return;for(var a=0;a<80;a++){var d=D[rnd(D.length)],s=L>60&&rnd(2)?w.split('').reverse().join(''):w,x=rnd(N),y=rnd(N),c=[],ok=1;for(var k=0;k<s.length;k++){var X=x+d[0]*k,Y=y+d[1]*k;if(X>=N||Y>=N||(g[Y*N+X]&&g[Y*N+X]!=s[k])){ok=0;break}c.push(Y*N+X)}if(ok){c.forEach(function(q,k){g[q]=s[k]});ws.push({w:w,c:c});return}}});
+for(i=0;i<N*N;i++)if(!g[i])g[i]='ABCDEFGHIJKLMNOPQRSTUVWXYZ'[rnd(26)];
+g.forEach(function(ch,i){h+='<button class="key" id="w'+i+'" onclick="wsT('+i+')">'+ch+'</button>'});
+$(lvb(L)+'<div class="wg" style="grid-template-columns:repeat('+N+',1fr)">'+h+'</div><div class="wl">'+ws.map(function(o,i){return'<span class="wd" id="wd'+i+'">'+o.w+'</span>'}).join(' ')+'</div><div class="msg" id="m"></div>');say('Find the hidden words! Tap the first and the last letter.');
+window.wsT=function(i){var e=document.getElementById('w'+i);if(sel<0){sel=i;e.classList.add('sel');sfx.tap();return}var a=sel,hit=-1;sel=-1;document.getElementById('w'+a).classList.remove('sel');
+ws.forEach(function(o,k){var c=o.c;if(!o.f&&((a==c[0]&&i==c[c.length-1])||(i==c[0]&&a==c[c.length-1])))hit=k});
+if(hit<0){sfx.no();e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');return}
+ws[hit].f=1;ws[hit].c.forEach(function(q){document.getElementById('w'+q).classList.add('fd')});document.getElementById('wd'+hit).classList.add('f');sfx.ok();if(++f>=ws.length)win('You found all the words!');else say(ws[hit].w)}};
+var BK=[['The Thirsty Crow','🐦',[['🐦☀️','A crow was very thirsty. He flew here and there to find water.'],['🏺💧','He found a jug with a little water at the bottom. His beak could not reach it.'],['🪨🏺','He dropped small stones into the jug, one by one. The water came up!'],['🐦😊','The crow drank the water and flew away happy. Think hard, and you will find a way!']]],
+['Lion and Mouse','🦁',[['🦁😴','A big lion was sleeping. A tiny mouse ran over his nose.'],['🦁😠','The lion woke up and caught the mouse. "Please let me go!" said the mouse.'],['🕸️🦁','Later, the lion got stuck in a net. The mouse chewed the ropes.'],['🐭🦁','The lion was free! Even small friends can help in a big way.']]],
+['Tortoise and Hare','🐢',[['🐇🐢','A hare laughed at a slow tortoise. "Let us have a race!" said the tortoise.'],['🏃💨','The hare ran very fast and was far ahead. He lay down to sleep.'],['🐢🚶','The tortoise walked slowly, slowly, and never stopped.'],['🏆🐢','The tortoise won the race! Slow and steady wins.']]],
+['Fox and Grapes','🦊',[['🦊🍇','A hungry fox saw sweet grapes high up on a vine.'],['🦊⬆️','He jumped and jumped, but he could not reach them.'],['🦊😤','"Those grapes are sour anyway!" he said, and walked away.'],['🍇😊','Do not say bad things just because you cannot get something. Keep trying!']]]];
+function bks(){show(1);var h='<div class="stage"><div class="word">📚 Story Books</div></div><div class="tiles">';BK.forEach(function(b,i){h+='<button class="tile '+COL[i%3]+'" onclick="rd('+i+',0)"><span>'+b[1]+'</span>'+b[0]+'</button>'});$(h+'</div>');say('Pick a story book!')}
+function rd(i,p){show(1);var b=BK[i],g=b[2][p],n=b[2].length;$('<div class="stage"><div class="ge">'+g[0]+'</div><div class="word" style="font-size:24px">'+g[1]+'</div><div style="color:var(--soft)">'+b[0]+' · '+(p+1)+'/'+n+'</div></div><div class="nav"><button class="big o" '+(p?'':'disabled')+' onclick="rd('+i+','+(p-1)+')">◀</button><button class="big b" onclick="say(BK['+i+'][2]['+p+'][1])">🔊</button>'+(p<n-1?'<button class="big o" onclick="rd('+i+','+(p+1)+')">▶</button>':'<button class="big g" onclick="addStar();bks()">⭐ The End</button>')+'</div>');say(g[1])}
+start();
+</script>
+<script>
+(function(){
+var BABY='<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="38" r="21" fill="#ffd9b8"/><path d="M11 32A21 21 0 0 1 53 32Z" fill="#7dd3fc" stroke="#38bdf8" stroke-width="2"/><circle cx="32" cy="10" r="4.5" fill="#fda4af"/><circle cx="24.5" cy="39" r="2.6" fill="#3b1d6e"/><circle cx="39.5" cy="39" r="2.6" fill="#3b1d6e"/><circle cx="25.3" cy="38.2" r=".9" fill="#fff"/><circle cx="40.3" cy="38.2" r=".9" fill="#fff"/><circle cx="18.5" cy="45" r="3.4" fill="#fb7185" opacity=".55"/><circle cx="45.5" cy="45" r="3.4" fill="#fb7185" opacity=".55"/><path d="M27 47q5 5 10 0" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+var css='#spl{position:fixed;inset:0;z-index:999;background:linear-gradient(#6ec6ff,#a78bfa);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:800 34px "Baloo 2",sans-serif;transition:opacity .5s}#spl img{width:140px;border-radius:30px}#spl b{font-size:70px;animation:bob 1s infinite}.owner{display:none}.wrap{padding-bottom:96px}#btm{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;background:var(--card);border-top:3px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}#btm button{flex:1;background:none;border:0;font:800 12px "Baloo 2",sans-serif;color:var(--ink);cursor:pointer;padding:2px}#btm span{display:block;font-size:26px}.pst{border-radius:26px;padding:12px;background:linear-gradient(#bde6ff,#fde7ff);border:3px solid var(--line);margin:6px 0}.pe{font-size:84px;line-height:1.1;animation:bob 1.4s infinite}.pl{font-weight:700;font-size:19px;opacity:.5;margin:2px}.pl.cur{opacity:1;font-size:24px;color:#e8590c}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var sp=document.createElement('div');sp.id='spl';sp.innerHTML='<img src="'+LOGO+'" alt=""><div style="display:flex;align-items:center;gap:12px"><b>🐥</b><i style="width:76px;height:76px;display:block">'+BABY+'</i></div>रुद्रराज Kids';document.body.appendChild(sp);
+setTimeout(function(){sp.style.opacity=0;setTimeout(function(){sp.remove()},600)},1800);
+var bt=document.createElement('div');bt.id='btm';
+bt.innerHTML=[['🏠','Home','home()'],['🎮','Games','gms()'],['🎵','Poems','poems()'],['🎶','Songs','songs()'],['🤖','Chicku','chat()'],['📚','Stories','bks()'],['🙂','Me','me()']].map(function(t){return'<button onclick="speechSynthesis.cancel();'+t[2]+'"><span>'+t[0]+'</span>'+t[1]+'</button>'}).join('');
+document.body.appendChild(bt);
+window.bar=function(v){bt.style.display=v?'flex':'none'};
+var _l=login,_o=logout;
+login=function(n,q){_l(n,q);bar(1)};logout=function(){bar(0);_o()};
+enter=function(){sfx.tap();try{var e=document.documentElement;(e.requestFullscreen?e.requestFullscreen():Promise.reject()).then(function(){return screen.orientation.lock('landscape')}).catch(function(){})}catch(x){}document.getElementById('rot').className='on';var c=localStorage.getItem('chu_cur');if(c&&J('chu_users',{})[c])login(c,1);else auth()};
+window.gms=function(){show(0);var h='<div class="stage"><div class="word">🎮 All Games</div></div><div class="tiles">';GL.forEach(function(g,i){h+='<button class="tile '+COL[i%3]+'" onclick="lvs(\''+g[0]+'\')"><span>'+g[1]+'</span>'+g[2]+'<small>'+(AR[g[0]]?'Best '+bestK(g[0]):'Lv '+mx(g[0])+' / 100')+'</small></button>'});$(h+'</div>');say('Pick a game!')};
+window.me=function(){show(0);var u=J('chu_users',{})[CUR]||{a:'🙂'};$('<div class="stage"><div class="ge">'+u.a+'</div><div class="word">'+(CUR||'')+'</div><div class="word">⭐ '+stars+'</div></div><button class="big o" onclick="logout()">🔄 Change player</button><div class="owner" style="display:block">Owner: Krushna Kamble</div>');say('Hi '+(CUR||'friend')+'! You have '+stars+' stars!')};
+/* ---- 20 new games ---- */
+function ST(s){return s.replace(/[^\x20-\x7e]/g,'').replace(/\s+/g,' ')}
+function Q1(t){return'<div class="q" style="font-size:34px">'+t+'</div>'}
+function D(id,ic,ti,pr,tp,f){GL.push([id,ic,ti]);QG.push(id);G[id]=function(L){var p=pr[rnd(pr.length)],t=tp(p);return mk(Q1(t),ST(t),pk(p[1],function(){return pr[rnd(pr.length)][1]},nopt(L)),p[1],f||{w:1})}}
+function N(id,ic,ti,fn){GL.push([id,ic,ti]);QG.push(id);G[id]=function(L){var r=fn(L);return mk(Q1(r[0]),ST(r[0]),nm(r[1],nopt(L),0),r[1],{n:1})}}
+D('sound','🐄','Animal Sounds',[['🐄','Moo','cow'],['🐶','Woof','dog'],['🐱','Meow','cat'],['🐑','Baa','sheep'],['🦆','Quack','duck'],['🐴','Neigh','horse'],['🦁','Roar','lion'],['🐝','Buzz','bee'],['🐷','Oink','pig']],function(p){return'What does the '+p[0]+' '+p[2]+' say?'});
+D('baby','🐣','Baby Animals',[['🐶 Dog','Puppy'],['🐱 Cat','Kitten'],['🐄 Cow','Calf'],['🐑 Sheep','Lamb'],['🐔 Hen','Chick'],['🐴 Horse','Foal'],['🐸 Frog','Tadpole'],['🦆 Duck','Duckling']],function(p){return'Baby of '+p[0]+' ?'});
+D('home','🏠','Animal Homes',[['🐦 Bird','Nest'],['🐝 Bee','Hive'],['🐶 Dog','Kennel'],['🐟 Fish','Water'],['🕷️ Spider','Web'],['🐄 Cow','Barn'],['🐜 Ant','Anthill'],['🦁 Lion','Den']],function(p){return'Where does the '+p[0]+' live?'});
+D('move','🦋','Fly or Swim',[['🐦 Bird','Fly'],['🦋 Butterfly','Fly'],['🐟 Fish','Swim'],['🐬 Dolphin','Swim'],['🐎 Horse','Run'],['🐍 Snake','Crawl'],['🐸 Frog','Jump'],['🐢 Turtle','Crawl']],function(p){return'How does the '+p[0]+' move?'});
+D('fv','🥕','Fruit or Veg',[['🍎 Apple','Fruit'],['🥕 Carrot','Vegetable'],['🍌 Banana','Fruit'],['🥔 Potato','Vegetable'],['🍇 Grapes','Fruit'],['🌽 Corn','Vegetable'],['🥦 Broccoli','Vegetable'],['🍓 Strawberry','Fruit']],function(p){return'Is '+p[0]+' a fruit or a vegetable?'});
+D('sense','👀','Body Parts',[['see','Eyes'],['hear','Ears'],['smell','Nose'],['taste','Tongue'],['walk','Legs'],['hold things','Hands'],['think','Brain'],['eat','Mouth']],function(p){return'We '+p[0]+' with our ...?'});
+D('sides','🔺','Count Sides',[['🔺 Triangle',3],['⬜ Square',4],['⭕ Circle',0],['⬠ Pentagon',5],['⬡ Hexagon',6]],function(p){return'How many sides has a '+p[0]+'?'},{n:1});
+D('rhyme','🎤','Rhymes',[['Cat','Hat'],['Dog','Log'],['Sun','Fun'],['Bee','Tree'],['Star','Car'],['Ball','Wall'],['Cake','Lake'],['Moon','Spoon'],['Bed','Red'],['Pig','Wig']],function(p){return'Which word rhymes with '+p[0]+'?'});
+D('clock','🕒','Clock Time',['🕐','🕑','🕒','🕓','🕔','🕕','🕖','🕗','🕘','🕙','🕚','🕛'].map(function(c,i){return[c,(i+1)+" o'clock"]}),function(p){return'What time is it? '+p[0]},{w:1});
+D('plural','📚','Many',[['cat','cats'],['dog','dogs'],['box','boxes'],['bus','buses'],['child','children'],['mouse','mice'],['foot','feet'],['man','men'],['baby','babies'],['leaf','leaves']],function(p){return'One '+p[0]+', many ...?'});
+D('mix','🎨','Colour Mix',[['🔴 Red + 🟡 Yellow','Orange'],['🔵 Blue + 🟡 Yellow','Green'],['🔴 Red + 🔵 Blue','Purple'],['⚪ White + 🔴 Red','Pink'],['⚪ White + ⚫ Black','Grey']],function(p){return p[0]+' = ?'});
+D('wear','☂️','What Do We Need',[['It is raining','☂️'],['It is very sunny','🕶️'],['It is snowing','🧤'],['It is cold','🧥'],['We go swimming','🩱'],['We go to sleep','🛏️'],['We brush teeth','🪥']],function(p){return p[0]+'. What do we need?'},{e:1});
+D('from','🥛','Who Gives Us',[['Milk','🐄'],['Eggs','🐔'],['Honey','🐝'],['Wool','🐑'],['Silk','🐛']],function(p){return'Who gives us '+p[0]+'?'},{e:1});
+N('dbl','✌️','Doubles',function(L){var n=R(1,5+Math.ceil(L/3));return['Double of '+n+' ?',n*2]});
+N('ba','↔️','Before After',function(L){var n=R(2,10+L),a=rnd(2);return[(a?'What comes after ':'What comes before ')+n+'?',a?n+1:n-1]});
+N('cb','⏪','Count Back',function(L){var n=R(4,10+Math.floor(L/2));return[n+', '+(n-1)+', '+(n-2)+', ?',n-3]});
+N('half','🍕','Half',function(L){var n=2*R(1,4+Math.ceil(L/3));return['Half of '+n+' ?',n/2]});
+N('numw','🔡','Number Words',function(L){var n=R(1,Math.min(10+Math.floor(L/4),100));return['Which number is "'+nw(n)+'"?',n]});
+GL.push(['vowel','🅰️','Vowels']);QG.push('vowel');
+G.vowel=function(L){var a='AEIOU'[rnd(5)];return mk(Q1('Which letter is a vowel?'),'Which letter is a vowel?',pk(a,function(){return'BCDFGHJKLMNPQRSTVWXYZ'[rnd(21)]},nopt(L)),a,{n:1})};
+var HV=[['🐘','🐭'],['🐋','🐟'],['🚌','🚲'],['🦁','🐱'],['🏠','🪑'],['🌳','🌱'],['🐴','🐇']];
+GL.push(['heavy','⚖️','Heavier?']);QG.push('heavy');
+G.heavy=function(L){var p=HV[rnd(7)];return mk(Q1('Which is heavier?'),'Which is heavier?',[p[0],p[1]],p[0],{e:1})};
+/* ---- poems (animated, read in a baby-like voice) ---- */
+var P=[
+['Twinkle Star','⭐','en',[['Twinkle, twinkle, little star,','⭐✨'],['How I wonder what you are!','🤔⭐'],['Up above the world so high,','🌍⬆️'],['Like a diamond in the sky.','💎🌌']]],
+['Baa Baa Sheep','🐑','en',[['Baa, baa, black sheep, have you any wool?','🐑🧶'],['Yes sir, yes sir, three bags full.','🛍️🛍️🛍️'],['One for the master, and one for the dame,','👨👩'],['And one for the little boy who lives down the lane.','👦🏡']]],
+['Jack and Jill','⛰️','en',[['Jack and Jill went up the hill','👦👧⛰️'],['To fetch a pail of water.','🪣💧'],['Jack fell down and broke his crown,','👦💫'],['And Jill came tumbling after.','👧🌀']]],
+['Humpty Dumpty','🥚','en',[['Humpty Dumpty sat on a wall,','🥚🧱'],['Humpty Dumpty had a great fall.','🥚💥'],["All the king's horses and all the king's men",'🐴🤴'],["Couldn't put Humpty together again.",'🥚😢']]],
+['Mary Lamb','🐏','en',[['Mary had a little lamb,','👧🐏'],['Its fleece was white as snow;','❄️🐑'],['And everywhere that Mary went','🚶‍♀️🌳'],['The lamb was sure to go.','🐑🏃']]],
+['Row Your Boat','🚣','en',[['Row, row, row your boat,','🚣🌊'],['Gently down the stream.','🛶🏞️'],['Merrily, merrily, merrily, merrily,','😄😄😄'],['Life is but a dream.','💭🌙']]],
+['Itsy Bitsy Spider','🕷️','en',[['The itsy bitsy spider climbed up the waterspout.','🕷️⬆️'],['Down came the rain and washed the spider out.','🌧️🕷️'],['Out came the sun and dried up all the rain,','☀️🌈'],['And the itsy bitsy spider climbed up the spout again.','🕷️⬆️😊']]],
+['चिकू गाणे','🐥','mr',[['चिकू चिकू पिल्लू','🐥'],['दाणे टिपतो हळू हळू','🌾🐥'],['चिव चिव चिव गाणे गातो','🎵🐤'],['सगळ्यांना तो हसवतो','😄🐥']]],
+['पाऊस गाणे','🌧️','mr',[['टप टप पडतो पाऊस','🌧️💧'],['छत्री घेऊन जाऊ','☂️🚶'],['डबक्यात उड्या मारू','💦🐸'],['मजा मजा करू','🎉🌈']]],
+['चंदामामा','🌙','mr',[['चंदामामा वर आला','🌙✨'],['तारे सोबत घेऊन आला','⭐⭐'],['झोपी जा रे बाळा','😴👶'],['गोड गोड स्वप्न पाहा','💭🌈']]]];
+function sing(x,lg,cb,t){var d=0,tm,f=function(){if(d||t!=run)return;d=1;clearTimeout(tm);cb()};tm=setTimeout(f,x.length*(muted?60:170)+2200);if(muted)return;
+try{var vs=speechSynthesis.getVoices(),v=lg=='en'?VO:(vs.filter(function(a){return/^mr/i.test(a.lang)})[0]||vs.filter(function(a){return/^hi/i.test(a.lang)})[0]);if(lg!='en'&&!v)return;var u=new SpeechSynthesisUtterance(x);u.lang=lg=='en'?'en-US':v.lang;if(v)u.voice=v;u.pitch=1.8;u.rate=.75;u.onend=u.onerror=f;speechSynthesis.speak(u)}catch(e){}}
+window.poems=function(){show(0);var h='<div class="stage"><div class="word">🎵 Poems</div></div><div class="tiles">';P.forEach(function(p,i){h+='<button class="tile '+COL[i%3]+'" onclick="pp('+i+')"><span>'+p[1]+'</span>'+p[0]+'</button>'});$(h+'</div>');say('Let us sing!')};
+window.pp=function(i){try{speechSynthesis.cancel()}catch(e){}show(1);var p=P[i],t=run,n=P.length,mk_=(i*3+1)%MG.length;(function ml(){mplay(mk_,.06,ml)})();
+$('<div class="pst"><div class="pe" id="pe"></div></div><div id="pls">'+p[3].map(function(l,k){return'<div class="pl" id="l'+k+'">'+l[0]+'</div>'}).join('')+'</div><div class="nav"><button class="big o" onclick="pp('+((i+n-1)%n)+')">◀</button><button class="big g" onclick="pp('+i+')">↻</button><button class="big b" onclick="pp('+((i+1)%n)+')">▶</button></div>');
+(function s(k){if(t!=run)return;if(k>=p[3].length){addStar();sfx.ok();return}var e=document.getElementById('pe');e.textContent=p[3][k][1];e.className='pe pop';p[3].forEach(function(l,j){document.getElementById('l'+j).className='pl'+(j==k?' cur':'')});sing(p[3][k][0],p[2],function(){s(k+1)},t)}).call(null,0);};
+
+/* ---- Chicku Land look + baby friend ---- */
+var c2=document.createElement('style');c2.textContent=':root{--bg2:#fff3d1}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg2:#241a5c}}:root[data-theme="dark"]{--bg2:#241a5c}body{background:linear-gradient(var(--bg),var(--bg2)) fixed}#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}#sky span{position:absolute;opacity:.55;animation:drift 18s ease-in-out infinite}@keyframes drift{50%{transform:translate(28px,-18px)}}@keyframes wob{50%{transform:rotate(9deg) scale(1.06)}}.wrap{position:relative;z-index:1}.owl{animation:bob 2s ease-in-out infinite}.baby{width:58px;height:58px;flex:none;background:none;border:0;padding:0;cursor:pointer;animation:wob 2.4s ease-in-out infinite}.logo{animation:bob 2.4s ease-in-out infinite}.stage,.bub{box-shadow:0 6px 0 var(--line)}.bub{border-radius:26px 26px 26px 6px}@media (prefers-reduced-motion:reduce){#sky span,.owl,.baby,.logo{animation:none}}';document.head.appendChild(c2);
+var sk=document.createElement('div');sk.id='sky';sk.innerHTML=['☁️','⭐','🎈','☁️','🌈','✨','🦋'].map(function(e,i){return'<span style="left:'+(i*15+3)+'%;top:'+((i*37)%80+5)+'%;animation-delay:-'+(i*3)+'s;font-size:'+(26+i%3*10)+'px">'+e+'</span>'}).join('');document.body.insertBefore(sk,document.body.firstChild);
+try{var ow=document.querySelector('.owl');ow.insertAdjacentHTML('afterend','<button class="baby" onclick="giggle()" aria-label="Baby">'+BABY+'</button>')}catch(e){}
+window.giggle=function(){var b=document.querySelector('.baby');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}[880,1100,990,1320].forEach(function(f,i){tone(f,i*.09,.12,'sine',.15)});say(['Hehe!','Ba ba ba!','Giggle giggle!'][rnd(3)])};
+
+/* ---- real action games ---- */
+var AR={},A={};
+function bestK(id){try{return parseInt(localStorage.getItem('ch_best_'+id))||0}catch(e){return 0}}
+function SH(){return Math.max(480,Math.min(780,Math.round(320*innerHeight/innerWidth)))}
+function gx(){document.body.classList.remove('gf');try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function cv2(w,h){document.body.classList.add('gf');var tall=innerHeight/innerWidth>=1.3,st=tall?'':'height:100vh;width:auto;left:50%;transform:translateX(-50%);';$('<canvas id="cv" width="'+w+'" height="'+h+'" style="'+st+'"></canvas><button id="gx" onclick="gexit()" aria-label="Exit game">✕</button>');try{var p=(document.documentElement.requestFullscreen||function(){}).call(document.documentElement);if(p&&p.catch)p.catch(function(){})}catch(e){}return document.getElementById('cv')}
+window.gexit=function(){home()};
+var _sh=show;show=function(b,k){gx();mstop();return _sh(b,k)};
+function fin(id,s){gx();var b=bestK(id);if(s>b)try{localStorage.setItem('ch_best_'+id,s)}catch(e){}for(var i=0;i<Math.min(3,Math.ceil(s/5));i++)addStar();sfx.no();
+$('<div class="stage"><div class="ge">'+(s>b?'🏆':'💥')+'</div><div class="word">Score '+s+'</div><div>Best '+Math.max(s,b)+'</div></div><button class="big g" onclick="play(\''+id+'\')">🔁 Play again</button><button class="big b" onclick="home()">🏠 Home</button>');say(s>b?'New best! Wow!':'Good try! Play again!')}
+function reg(id,ic,nmx,fn){AR[id]=1;A[id]=fn;NEW[id]=function(){A[id]()};GL.unshift([id,ic,nmx])}
+function ptr(c,f){var g=function(e){var r=c.getBoundingClientRect();f((e.clientX-r.left)/r.width*320)};c.onpointerdown=g;c.onpointermove=function(e){if(e.buttons||e.pointerType=='touch')g(e)}}
+reg('brick','🧱','Brick Breaker',function(){var H=SH(),c=cv2(320,H),x=c.getContext('2d'),px=160,bx=160,by=H-100,vx=2.6,vy=-3.6,l=3,s=0,t=run,K=[],i,j,C=['#ff5d73','#ff9f1c','#ffd21f','#2fcf74','#1fb6ee'];
+for(i=0;i<5;i++)for(j=0;j<7;j++)K.push({x:j*44+6,y:50+i*26,a:1,c:C[i]});ptr(c,function(p){px=Math.max(36,Math.min(284,p))});
+var iv=setInterval(function(){if(t!=run){clearInterval(iv);return}bx+=vx;by+=vy;if(bx<8||bx>312)vx=-vx;if(by<8)vy=Math.abs(vy);
+if(vy>0&&by>H-40&&by<H-22&&Math.abs(bx-px)<42){vy=-Math.abs(vy);vx=(bx-px)/10;tone(400,0,.06)}
+K.forEach(function(k){if(k.a&&bx>k.x&&bx<k.x+40&&by>k.y&&by<k.y+22){k.a=0;vy=-vy;s++;tone(600+s*8,0,.06,'square',.1)}});
+if(!K.some(function(k){return k.a})){K.forEach(function(k){k.a=1});vx*=1.1;vy*=1.1;by=H-100}
+if(by>H){l--;sfx.no();bx=px;by=H-100;vy=-3.6;vx=2.6;if(l<=0){clearInterval(iv);return fin('brick',s)}}
+x.fillStyle='#1a1442';x.fillRect(0,0,320,H);K.forEach(function(k){if(k.a){x.fillStyle=k.c;x.fillRect(k.x,k.y,40,22)}});
+x.fillStyle='#fff';x.fillRect(px-40,H-28,80,10);x.beginPath();x.arc(bx,by,8,0,6.3);x.fill();x.font='800 20px sans-serif';x.fillText('Score '+s+'  '+'❤️'.repeat(Math.max(l,0)),10,28)},16)});
+reg('race','🏎️','Road Racer',function(){var H=SH(),c=cv2(320,H),x=c.getContext('2d'),ln=1,E=[],f=0,s=0,sp=4,t=run,LX=[70,160,250];
+c.onpointerdown=function(e){var r=c.getBoundingClientRect();if(e.clientX-r.left<r.width/2)ln=Math.max(0,ln-1);else ln=Math.min(2,ln+1);tone(300,0,.05)};
+var iv=setInterval(function(){if(t!=run){clearInterval(iv);return}f++;sp=4+s*.12;if(f%Math.max(60-s,28)==0)E.push({l:rnd(3),y:-40,e:['🚗','🚕','🚌','🚚'][rnd(4)],p:0});
+E.forEach(function(e){e.y+=sp;if(!e.p&&e.y>H-10){e.p=1;s++}});E=E.filter(function(e){return e.y<H+40});
+var dead=E.some(function(e){return e.l==ln&&e.y>H-118&&e.y<H-44});
+x.fillStyle='#4a4a55';x.fillRect(0,0,320,H);x.fillStyle='#fff';var nn=Math.ceil(H/70)+1;for(var i=0;i<nn;i++){var dy=(i*70+f*sp)%(nn*70)-70;x.fillRect(115,dy,6,36);x.fillRect(205,dy,6,36)}
+x.font='44px serif';E.forEach(function(e){x.fillText(e.e,LX[e.l]-22,e.y+36)});x.fillText('🏎️',LX[ln]-22,H-44);x.font='800 24px sans-serif';x.fillStyle='#ffd21f';x.fillText('Score '+s,10,30);
+if(dead){clearInterval(iv);fin('race',s)}},16)});
+reg('shoot','🚀','Sky Shooter',function(){var H=SH(),c=cv2(320,H),x=c.getContext('2d'),px=160,B=[],E=[],f=0,s=0,l=3,t=run;ptr(c,function(p){px=Math.max(20,Math.min(300,p))});
+var iv=setInterval(function(){if(t!=run){clearInterval(iv);return}f++;if(f%13==0)B.push({x:px,y:H-60});if(f%Math.max(60-Math.floor(s/2),22)==0)E.push({x:20+rnd(280),y:-20,e:rnd(3)==0?'🛸':'👾'});
+B.forEach(function(b){b.y-=7});E.forEach(function(e){e.y+=1.4+s*.03});
+E.forEach(function(e){B.forEach(function(b){if(!e.h&&Math.abs(b.x-e.x)<22&&Math.abs(b.y-e.y)<22){e.h=1;b.y=-99;s++;tone(500+s*10,0,.06,'square',.1)}})});
+E.forEach(function(e){if(!e.h&&(e.y>H-10||(e.y>H-60&&Math.abs(e.x-px)<26))){e.h=1;l--;sfx.no()}});E=E.filter(function(e){return!e.h});B=B.filter(function(b){return b.y>-10});
+x.fillStyle='#1a1442';x.fillRect(0,0,320,H);x.fillStyle='#fff';for(var i=0;i<20;i++)x.fillRect((i*47)%320,(i*83+f)%H,2,2);
+x.font='26px serif';B.forEach(function(b){x.fillText('⭐',b.x-12,b.y)});E.forEach(function(e){x.fillText(e.e,e.x-14,e.y)});x.font='34px serif';x.fillText('🚀',px-17,H-25);x.font='800 22px sans-serif';x.fillStyle='#fff';x.fillText('Score '+s+'  '+'❤️'.repeat(Math.max(l,0)),10,28);
+if(l<=0){clearInterval(iv);fin('shoot',s)}},16)});
+reg('flap','🐥','Flappy Chicku',function(){var H=SH(),c=cv2(320,H),x=c.getContext('2d'),y=H/2-20,v=0,P=[],f=0,s=0,t=run;c.onpointerdown=function(){v=-6.4;tone(800,0,.05)};
+var iv=setInterval(function(){if(t!=run){clearInterval(iv);return}f++;v+=.4;y+=v;if(f%85==1)P.push({x:330,g:90+rnd(H-240),p:0});
+P.forEach(function(o){o.x-=2.6;if(!o.p&&o.x<44){o.p=1;s++;tone(700,0,.08)}});P=P.filter(function(o){return o.x>-60});
+var dead=y<6||y>H-52||P.some(function(o){return o.x<78&&o.x+50>44&&(y<o.g-70||y+30>o.g+70)});
+x.fillStyle='#8fd8ff';x.fillRect(0,0,320,H);x.fillStyle='#3fbf5f';P.forEach(function(o){x.fillRect(o.x,0,50,o.g-70);x.fillRect(o.x,o.g+70,50,H-o.g-70)});
+x.fillStyle='#e0b25a';x.fillRect(0,H-22,320,22);x.font='34px serif';x.fillText('🐥',44,y+28);x.fillStyle='#fff';x.font='800 36px sans-serif';x.fillText(s,148,52);
+if(dead){clearInterval(iv);fin('flap',s)}},16)});
+
+/* ---- Chicku chatbot + stories (Marathi & English) ---- */
+var c4=document.createElement('style');c4.textContent='@media (orientation:landscape) and (max-height:600px){#btm{top:0;bottom:auto;right:auto;width:76px;flex-direction:column;border-top:0;border-right:3px solid var(--line);padding:4px 2px}#btm span{font-size:22px}.wrap{max-width:none;padding-left:84px;padding-bottom:12px}.tiles{grid-template-columns:repeat(4,1fr)}.gc2 span{font-size:38px}.gc2{padding:8px 4px}}.row{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}.gc2{width:calc(16.66% - 10px);min-width:104px}.chat{height:min(44vh,300px);overflow:auto;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:8px;text-align:left}.cm{max-width:80%;margin:4px 0;padding:6px 12px;border-radius:16px;font-weight:700;font-size:17px;width:fit-content}.cm.b{background:#fff3c4;color:#3b1d6e}.cm.u{background:var(--b);color:#fff;margin-left:auto}.cin{display:flex;gap:8px;align-items:center}.cin .inp{flex:1;margin:6px 0}.cin .big{width:70px;margin:0;padding:6px}.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.chips .key{padding:4px 10px;font-size:16px}';document.head.appendChild(c4);
+function spk(x,lg){if(lg=='en')return say(x);try{if(muted)return;speechSynthesis.cancel();var vs=speechSynthesis.getVoices(),v=vs.filter(function(a){return/^mr/i.test(a.lang)})[0]||vs.filter(function(a){return/^hi/i.test(a.lang)})[0];if(!v)return;var u=new SpeechSynthesisUtterance(x);u.lang=v.lang;u.voice=v;u.pitch=1.6;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+var KB=[
+[/\b(hi|hello|hey)\b|नमस्कार|नमस्ते|हाय/i,['Hi friend! I am Chicku 🐥 Let us play!','Hello! Want a joke or a story?'],['नमस्कार मित्रा! मी चिकू 🐥 चल खेळूया!','हाय! विनोद की गोष्ट हवी?']],
+[/your name|who are you|तुझे नाव|तू कोण/i,['I am Chicku, your friend! What is your name?'],['मी चिकू, तुझा मित्र! तुझे नाव काय?']],
+[/joke|funny|विनोद|हसव/i,['Why did the chicken cross the road? To get to the other side! 🐔','What do you call a sleeping bull? A bulldozer! 😄','Why is the moon so shiny? It is full of light! 🌙'],['कोंबडी रस्ता का ओलांडते? पलीकडे जाण्यासाठी! 🐔','हत्ती झाडावर का चढत नाही? कारण तो खूप जड आहे! 🐘','चंद्र रोज का येतो? सूर्याला झोपू द्यायला! 🌙']],
+[/riddle|puzzle|कोडे/i,['I have hands but cannot clap. What am I? ... A clock! 🕒','I am yellow and monkeys love me. What am I? ... A banana! 🍌'],['मला हात आहेत पण टाळी वाजवता येत नाही, मी कोण? ... घड्याळ! 🕒','मी पिवळे आहे, माकडाला आवडते, मी कोण? ... केळे! 🍌']],
+[/story|गोष्ट|कथा/i,['Story time! Tap the 📚 Stories button. You can read in English and Marathi!'],['गोष्टीची वेळ! 📚 Stories बटण दाब. मराठी आणि इंग्रजीत वाच!']],
+[/poem|rhyme|song|कविता|गाणे/i,['Let us sing! Tap 🎵 Poems.'],['चल गाऊया! 🎵 Poems दाब.']],
+[/colou?r|रंग/i,['Red, blue, green, yellow, orange, pink and purple are colours! Which one do you like?'],['लाल, निळा, हिरवा, पिवळा, नारंगी, गुलाबी, जांभळा हे रंग आहेत! तुला कोणता आवडतो?']],
+[/animal|प्राणी/i,['A cow says moo, a dog says woof, a cat says meow! 🐄🐶🐱'],['गाय हंबरते, कुत्रा भुंकतो, मांजर म्यांव म्यांव करते! 🐄🐶🐱']],
+[/thank|धन्यवाद|आभार/i,['You are welcome! 😊'],['छान! तुझे स्वागत आहे 😊']],
+[/bye|good night|टाटा|शुभ रात्री/i,['Bye bye! See you soon! 👋 Sweet dreams 🌙'],['टाटा! पुन्हा भेटू 👋 गोड स्वप्ने 🌙']],
+[/sad|cry|angry|रडू|दुःख|राग/i,['Do not be sad. Take a deep breath and tell mummy or papa. I am your friend 🤗'],['रडू नको. दीर्घ श्वास घे आणि आई-बाबांना सांग. मी तुझा मित्र आहे 🤗']],
+[/help|मदत/i,['Ask me for a joke, a riddle, a story, or a sum like 6 x 7!'],['मला विनोद, कोडे, गोष्ट किंवा 6 x 7 असे गणित विचार!']]];
+function cans(q){var mr=/[\u0900-\u097F]/.test(q),m=q.match(/(\d+)\s*([+\-x×*\/÷])\s*(\d+)/i),sp=q.match(/spell\s+([a-z]+)/i);
+if(m){var a=+m[1],b=+m[3],o=m[2],r=o=='+'?a+b:o=='-'?a-b:/[x×*]/i.test(o)?a*b:(b?Math.round(a/b*100)/100:'?');return a+' '+o+' '+b+' = '+r+(mr?' 🎉 शाब्बास!':' 🎉 Great!')}
+if(sp)return sp[1].toUpperCase().split('').join('-')+' ✏️';
+for(var i=0;i<KB.length;i++)if(KB[i][0].test(q)){var A=KB[i][mr?2:1];return A[rnd(A.length)]}
+return mr?'मला अजून शिकायचे आहे! विनोद, कोडे किंवा 6 x 7 असे विचार 😊':'I am still learning! Ask me for a joke, a riddle, or a sum like 6 x 7 😊'}
+function cadd(w,t){var d=document.createElement('div');d.className='cm '+w;d.textContent=t;var c=document.getElementById('ch');c.appendChild(d);c.scrollTop=c.scrollHeight}
+window.chat=function(){show(1);$('<div class="stage" style="padding:6px"><div class="word" style="font-size:22px">🤖 Ask Chicku · चिकूला विचार</div></div><div class="chat" id="ch"></div><div class="chips">'+[['😄 Joke','Tell me a joke'],['🧩 Riddle','riddle'],['📖 Story','story'],['गोष्ट','गोष्ट सांग'],['विनोद','विनोद सांग'],['6 × 7','6 x 7']].map(function(c){return'<button class="key" onclick="cask(\''+c[1]+'\')">'+c[0]+'</button>'}).join('')+'</div><div class="cin"><input class="inp" id="ci" maxlength="80" placeholder="Type here / इथे लिही" onkeydown="if(event.key==\'Enter\')csend()"><button class="big g" onclick="csend()">➤</button></div>');cadd('b','Hi! I am Chicku 🐥 मी चिकू! Ask me anything fun / काहीही विचार!')};
+window.cask=function(t){document.getElementById('ci').value=t;csend()};
+window.csend=function(){var i=document.getElementById('ci'),q=i.value.trim();if(!q)return;i.value='';cadd('u',q);var a=cans(q);cadd('b',a);if(/[\u0900-\u097F]/.test(q))spk(a.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,''),'mr');else say(a.replace(/[^\x20-\x7e]/g,''))};
+var MS=[['तहानलेला कावळा','🐦',[['🐦☀️','एक कावळा खूप तहानलेला होता. तो पाण्यासाठी इकडे तिकडे उडत होता.'],['🏺💧','त्याला एक मडके दिसले. त्यात थोडेच पाणी होते आणि चोच पोहोचत नव्हती.'],['🪨🏺','मग कावळ्याने एक एक खडा मडक्यात टाकला. पाणी वर आले.'],['🐦😊','कावळ्याने पाणी प्यायले. बुद्धी वापरली की अडचण सुटते!']]],
+['सिंह आणि उंदीर','🦁',[['🦁😴','एक मोठा सिंह झोपला होता. एक लहान उंदीर त्याच्या नाकावरून पळाला.'],['🦁😠','सिंहाने उंदराला पकडले. उंदीर म्हणाला, "मला सोड, मी तुला मदत करीन!"'],['🕸️🦁','पुढे सिंह जाळ्यात अडकला. उंदराने दोरे कुरतडले.'],['🐭🦁','सिंह सुटला आणि दोघे मित्र झाले. लहान असलो तरी मदत करता येते!']]],
+['ससा आणि कासव','🐢',[['🐇🐢','ससा कासवाला हसला. कासव म्हणाले, "चल, शर्यत लावू!"'],['🏃💨','ससा खूप पळाला आणि पुढे गेला. मग तो झोपी गेला.'],['🐢🚶','कासव हळूहळू चालत राहिले, थांबले नाही.'],['🏆🐢','कासव जिंकले! न थांबता चालत राहिले की यश मिळते.']]],
+['चिकू आणि पाऊस','🐥',[['🐥🌧️','चिकू पिल्लू बाहेर खेळत होते. अचानक पाऊस आला.'],['🐥🍃','त्याला एक मोठे पान दिसले. त्याने ते छत्रीसारखे धरले.'],['🐥🐸','बेडूक म्हणाला, "मलाही जागा दे!" चिकूने जागा दिली.'],['🌈🐥🐸','पाऊस थांबला आणि इंद्रधनुष्य दिसले. वाटून घेतले की आनंद वाढतो!']]]];
+window.stories=function(){show(0);var h='<div class="stage"><div class="word">📚 Stories · गोष्टी</div></div>';[['English',BK],['मराठी',MS]].forEach(function(l,k){h+='<div class="rt">'+l[0]+' ➜</div><div class="row">';l[1].forEach(function(b,i){h+='<button class="gc2 '+COL[i%3]+'" onclick="rs('+k+','+i+',0)"><span>'+b[1]+'</span>'+b[0]+'</button>'});h+='</div>'});$(h);say('Pick a story!')};
+bks=stories;
+window.rs=function(L,i,p){show(1);var b=(L?MS:BK)[i],g=b[2][p],n=b[2].length,nx=p<n-1?'rs('+L+','+i+','+(p+1)+')':'addStar();stories()';$('<div class="stage"><div class="ge">'+g[0]+'</div><div class="word" style="font-size:24px">'+g[1]+'</div><div style="color:var(--soft)">'+b[0]+' · '+(p+1)+'/'+n+'</div></div><div class="nav"><button class="big o" onclick="rs('+L+','+i+','+Math.max(p-1,0)+')">◀</button><button class="big g" onclick="rs('+L+','+i+','+p+')">🔊</button><button class="big b" onclick="'+nx+'">'+(p<n-1?'▶':'⭐')+'</button></div>');spk(g[1],L?'mr':'en')};
+
+
+/* ---- original songs: tunes composed by the app itself (no copyright) ---- */
+var MG=[['Chicku Dance',11,112,261.6,'triangle','🐥'],['Rainbow Walk',23,96,293.7,'sine','🌈'],['Sleepy Moon',37,70,246.9,'sine','🌙'],['Happy Mango',41,120,329.6,'triangle','🥭'],['Baby Giggle',53,104,349.2,'sine','👶'],['Jungle Jump',67,126,392,'triangle','🦁'],['Rain Drops',71,88,220,'sine','🌧️'],['Birthday Star',83,108,261.6,'triangle','⭐'],['Train Chhuk Chhuk',97,132,293.7,'triangle','🚂'],['Butterfly Dance',101,100,392,'sine','🦋']],PS=[0,2,4,7,9,12,14,16],Mu=null;
+function mulb(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mbuild(g){var r=mulb(g[1]),n=[],pos=0,d=2;
+function sec(len){var o=[];for(var i=0;i<len;i++){d=Math.max(0,Math.min(7,d+[-2,-1,-1,0,1,1,2][(r()*7)|0]));o.push([d,[.5,.5,1,1,1,2][(r()*6)|0]])}o.push([0,2]);d=2;return o}
+var A=sec(14),B=sec(14);
+[A,A,B,A,B,A].forEach(function(S){S.forEach(function(x){n.push({t:pos,d:x[1]*.9,f:g[3]*Math.pow(2,PS[x[0]]/12),w:g[4],v:1});pos+=x[1]})});
+for(var b=0;b<pos;b+=4)n.push({t:b,d:3.6,f:g[3]/2*(b%8?1.5:1),w:'triangle',v:.7});
+for(b=0;b<pos;b+=1)n.push({t:b,d:.05,f:1800,w:'square',v:.07});
+return n}
+function mstop(){if(!Mu)return;clearTimeout(Mu.tm);try{Mu.M.gain.value=0;Mu.M.disconnect()}catch(e){}Mu=null}
+function mplay(i,vol,cb){mstop();try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();var g=MG[i],n=mbuild(g),b=60/g[2],t0=AC.currentTime+.15,M=AC.createGain(),end=0;M.gain.value=vol;M.connect(AC.destination);
+n.forEach(function(x){var o=AC.createOscillator(),e=AC.createGain(),s=t0+x.t*b,l=x.d*b;o.type=x.w;o.frequency.value=x.f;e.gain.setValueAtTime(x.v*.5,s);e.gain.exponentialRampToValueAtTime(.001,s+l);o.connect(e);e.connect(M);o.start(s);o.stop(s+l+.05);end=Math.max(end,x.t+x.d)});
+var dur=end*b*1000+400;Mu={M:M,dur:dur,tm:setTimeout(cb||function(){},dur)}}catch(e){}}
+window.songs=function(){show(0);var h='<div class="stage"><div class="word">🎶 Chicku Songs · गाणी</div><div style="font-weight:700;font-size:15px">Tunes made just for this app 🎵</div></div><div class="row"><button class="gc2 o" onclick="piano()"><span>🎹</span>Learn Piano<small>पियानो</small></button><button class="gc2 b" onclick="guitar()"><span>🎸</span>Learn Guitar<small>गिटार</small></button>';MG.forEach(function(g,i){h+='<button class="gc2 '+COL[i%3]+'" onclick="song('+i+')"><span>'+g[5]+'</span>'+g[0]+'<small>▶ Play</small></button>'});$(h+'</div>');say('Pick a song!')};
+window.song=function(i){i=(i+MG.length)%MG.length;show(1);if(muted)mute();var g=MG[i];$('<div class="stage"><div class="ge pe">'+g[5]+'</div><div class="word">'+g[0]+'</div><div class="tb"><i id="sp" style="width:0%"></i></div></div><div class="nav"><button class="big o" onclick="song('+(i-1)+')">⏮</button><button class="big g" onclick="mstop()">⏹</button><button class="big b" onclick="song('+(i+1)+')">⏭</button></div>');
+mplay(i,.5,function(){song(i+1)});var t0=Date.now(),d=Mu?Mu.dur:1,iv=setInterval(function(){var e=document.getElementById('sp');if(!e||!Mu){clearInterval(iv);return}e.style.width=Math.min(100,(Date.now()-t0)/d*100)+'%'},300)};
+
+
+/* ---- learn piano & guitar (sounds made by the app) ---- */
+var c5=document.createElement('style');c5.textContent='.kb{position:relative;display:flex;height:min(34vh,170px);margin:8px 0}.pk{flex:1;background:#fff;border:2px solid #333;border-radius:0 0 10px 10px;color:#3b1d6e;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font:800 18px "Baloo 2",sans-serif;padding-bottom:6px;cursor:pointer}.pk small{font-size:13px;color:#e8590c}.pk:active,.pk.on{background:#ffe08a}.pk.on{box-shadow:0 0 0 4px #ff9f1c inset}.bk{position:absolute;top:0;width:8%;height:60%;background:#222;border:0;border-radius:0 0 8px 8px;z-index:2;cursor:pointer}.bk:active{background:#666}.gt{display:grid;gap:4px}.gr{display:flex;gap:4px;align-items:center}.gr b{width:46px;text-align:right;font-size:16px}.gcell{flex:1;height:min(7vh,34px);border:0;border-radius:8px;background:linear-gradient(#caa56a,#a47b3f);color:#fff;font:800 14px sans-serif;cursor:pointer;box-shadow:0 2px 0 #0003}.gcell:active{filter:brightness(1.25)}.gcell.on{background:#ff9f1c;box-shadow:0 0 12px #ff9f1c;animation:pop .8s infinite}.gcell.ok{background:#2fcf74}';document.head.appendChild(c5);
+function ac_(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()}
+var PW=[0,2,4,5,7,9,11,12],PB=[[1,0],[3,1],[6,3],[8,4],[10,5]],PN=['C','D','E','F','G','A','B','C'],PSA=['सा','रे','ग','म','प','ध','नि','सां'],PTN=[['Climb',[0,1,2,3,4,5,6,7]],['Hop',[0,2,4,2,0]],['Chicku Walk',[0,1,2,0,2,1,4,2]],['Rainbow',[4,2,0,2,4,4,4]],['Big Jump',[0,4,7,4,0]]],pt=-1,pi=0;
+function pn(sm){var f=261.63*Math.pow(2,sm/12);try{ac_();[[1,'triangle',.5],[2,'sine',.15],[3,'sine',.05]].forEach(function(p){var o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime;o.type=p[1];o.frequency.value=f*p[0];g.gain.setValueAtTime(p[2],s);g.gain.exponentialRampToValueAtTime(.001,s+1.3);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+1.35)})}catch(e){}}
+function ptp(){var h=document.getElementById('ph'),T=pt>=0?PTN[pt][1]:0;for(var i=0;i<8;i++){var k=document.getElementById('wk'+i);if(k)k.className='pk'+(T&&T[pi]==i?' on':'')}if(h)h.textContent=T?PTN[pt][0]+' · tap the glowing key '+PN[T[pi]]+' ('+PSA[T[pi]]+')  '+(pi+1)+'/'+T.length:'Free play: tap any key! 🎹'}
+window.ptune=function(k){pt=k;pi=0;ptp()};
+window.ppk=function(sm,w){pn(sm);if(pt<0||w<0)return;var T=PTN[pt][1];if(w==T[pi]){pi++;if(pi>=T.length){addStar();sfx.ok();say('Wow! You played '+PTN[pt][0]+'!');pi=0}ptp()}};
+window.piano=function(){show(1);if(muted)mute();pt=-1;pi=0;var w='',b='';PW.forEach(function(sm,i){w+='<button class="pk" id="wk'+i+'" onclick="ppk('+sm+','+i+')"><b>'+PN[i]+'</b><small>'+PSA[i]+'</small></button>'});PB.forEach(function(x){b+='<button class="bk" style="left:'+((x[1]+1)*12.5-4)+'%" onclick="ppk('+x[0]+',-1)"></button>'});
+$('<div class="stage" style="padding:6px"><div class="word" style="font-size:22px">🎹 Learn Piano · पियानो</div><div id="ph" style="font-weight:700"></div></div><div class="chips"><button class="key" onclick="ptune(-1)">🎹 Free</button>'+PTN.map(function(t,k){return'<button class="key" onclick="ptune('+k+')">'+t[0]+'</button>'}).join('')+'</div><div class="kb">'+w+b+'</div>');ptp();say('Tap the keys!')};
+var GS=[['E',329.63],['B',246.94],['G',196],['D',146.83],['A',110],['E',82.41]],GC=[['Em',[0,2,2,0,0,0]],['Am',[-1,0,2,2,1,0]],['C',[-1,3,2,0,1,0]],['G',[3,2,0,0,0,3]],['D',[-1,-1,0,2,3,2]]],gc=-1,gd={};
+function gp(f){try{ac_();var sr=AC.sampleRate,N=(sr*1.6)|0,L=Math.max(2,Math.round(sr/f)),b=AC.createBuffer(1,N,sr),d=b.getChannelData(0),i;for(i=0;i<L;i++)d[i]=Math.random()*2-1;for(i=L;i<N;i++)d[i]=.5*(d[i-L]+d[i-L+1])*.997;var s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.6;s.connect(g);g.connect(AC.destination);s.start()}catch(e){}}
+function ghl(){var h=document.getElementById('gh'),nd,e,l;for(var r=0;r<6;r++){nd=gc>=0?GC[gc][1][5-r]:-9;l=document.getElementById('gl'+r);if(l)l.textContent=GS[r][0]+(nd==-1?' ✕':'');for(var f=0;f<5;f++){e=document.getElementById('g'+r+'_'+f);if(e)e.className='gcell'+(nd==f?(gd[r]?' ok':' on'):'')}}if(h)h.textContent=gc<0?'Free play: tap the strings! 🎸':GC[gc][0]+' chord: tap the glowing dots, then Strum! (✕ = do not play)'}
+window.gtune=function(k){gc=k;gd={};ghl()};
+window.gstrum=function(){for(var r=5;r>=0;r--)(function(r){var fr=gc<0?0:GC[gc][1][5-r];if(fr>=0)setTimeout(function(){gp(GS[r][1]*Math.pow(2,fr/12))},(5-r)*90)})(r)};
+window.gpl=function(r,fr){gp(GS[r][1]*Math.pow(2,fr/12));if(gc<0)return;var ch=GC[gc][1];if(ch[5-r]==fr){gd[r]=1;ghl();var all=true;for(var q=0;q<6;q++)if(ch[5-q]>=0&&!gd[q])all=false;if(all&&!gd.f){gd.f=1;addStar();sfx.ok();say('Great! You made the '+GC[gc][0]+' chord!')}}};
+window.guitar=function(){show(1);if(muted)mute();gc=-1;gd={};var h='';for(var r=0;r<6;r++){h+='<div class="gr"><b id="gl'+r+'">'+GS[r][0]+'</b>';for(var f=0;f<5;f++)h+='<button class="gcell" id="g'+r+'_'+f+'" onclick="gpl('+r+','+f+')">'+(f||'○')+'</button>';h+='</div>'}
+$('<div class="stage" style="padding:6px"><div class="word" style="font-size:22px">🎸 Learn Guitar · गिटार</div><div id="gh" style="font-weight:700"></div></div><div class="chips"><button class="key" onclick="gtune(-1)">🎸 Free</button>'+GC.map(function(c,k){return'<button class="key" onclick="gtune('+k+')">'+c[0]+'</button>'}).join('')+'<button class="key" onclick="gstrum()">🎶 Strum</button></div><div class="gt">'+h+'</div>');ghl();say('Pluck the strings!')};
+
+var _lv=lvs;lvs=function(id){if(AR[id])return play(id);_lv(id)};
+var c3=document.createElement('style');c3.textContent='body.gf{overflow:hidden}.gf .top,.gf .mas,.gf .vh,.gf #btm,.gf .owner{display:none!important}.gf .wrap{padding:0;max-width:none}.gf #cv{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:40;touch-action:none;display:block}#gx{display:none;position:fixed;z-index:60;right:10px;top:calc(10px + env(safe-area-inset-top,0px));width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#0007;color:#fff;font:800 20px sans-serif;cursor:pointer}.gf #gx{display:block}.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.gc2{flex:none;width:148px;scroll-snap-align:start;border:0;border-radius:24px;padding:14px 6px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.22);font:800 18px "Baloo 2",sans-serif;cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.18)}.gc2:active{transform:translateY(4px)}.gc2 span{display:block;font-size:54px;text-shadow:none;line-height:1.15}.gc2 small{display:block;font-size:13px;font-weight:600;text-shadow:none}.rt{text-align:left;font:800 22px "Baloo 2",sans-serif;margin:10px 4px 0}';document.head.appendChild(c3);
+home=function(){show(0);sfx.tap();var u=CUR?J('chu_users',{})[CUR]:0,act='',lrn='',brn='',i=0;
+function card(ic,n,sub,on,k){return'<button class="gc2 '+COL[k%3]+'" onclick="'+on+'"><span>'+ic+'</span>'+n+'<small>'+sub+'</small></button>'}
+GL.forEach(function(g){var on="lvs('"+g[0]+"')";if(AR[g[0]])act+=card(g[1],g[2],'Best '+bestK(g[0]),on,i++);else brn+=card(g[1],g[2],'Lv '+mx(g[0])+' / 100',on,i++)});
+[['🎶','Chicku Songs','songs()'],['🎹','Learn Piano','piano()'],['🎸','Learn Guitar','guitar()'],['🤖','Ask Chicku','chat()'],['📚','Stories · गोष्टी','bks()'],['🎵','Poems','poems()'],['🔤','Learn ABC','abc(0)'],['🔢','Learn 1–100','num(1)'],['✖️','Tables 1–50','tbl(2)']].forEach(function(t,k){lrn+=card(t[0],t[1],'Learn',t[2],k)});
+$('<div class="stage" style="padding:8px"><div class="word">'+(u?u.a+' ':'')+'Hi '+(CUR||'friend')+'! ⭐ '+stars+'</div></div><div class="rt">🔥 Action Games ➜</div><div class="row">'+act+'</div><div class="rt">📚 Learn ➜</div><div class="row">'+lrn+'</div><div class="rt">🧠 Brain Games ➜</div><div class="row">'+brn+'</div>');say('Slide and pick a game!')};
+})();
+
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
